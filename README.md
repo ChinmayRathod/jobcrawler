@@ -12,6 +12,8 @@ For a detailed explanation of the architecture, stack, design patterns, crawler 
 
 ## Open the application
 
+For startup commands, log locations, and the offline verification command, see the [Windows operations guide](WINDOWS.md).
+
 On Windows, double-click [`start-app.bat`](start-app.bat). It detects Python 3.11+ through `py -3` or `python`, creates a local virtual environment, installs missing dependencies, and opens the application at **http://127.0.0.1:8000**. First setup needs internet access. Later launches reuse the environment. Keep its terminal open while using the app; press Ctrl+C in that terminal to stop it. The existing `start-app.cmd` forwards to the same launcher.
 
 Double-click [stop-app.bat](stop-app.bat) to stop this project's app and scheduled checks. Jobs and settings remain saved; enabled schedules resume on the next launch. See [the Windows guide](WINDOWS.md) for setup, shutdown, moving devices, and troubleshooting.
@@ -87,9 +89,9 @@ Open **Telegram alerts** in the sidebar to save one alert search: select any com
 1. In Telegram, use [@BotFather](https://t.me/BotFather) and `/newbot` to create a bot.
 2. Open your bot's chat and send `/start`. In Job Scout, paste the bot token, click **Find my chat**, and choose your private chat. Alternatively enter a numeric chat ID manually.
 3. **Save alert settings**, then **Send test message**. Its result appears in notification history.
-4. Turn on **Enable checks and Telegram notifications every 10 minutes** and save again. You can change the search or pause alerts here at any time.
+4. Turn on **Enable scheduled checks and Telegram notifications** and save again. You can change the search or pause alerts here at any time.
 
-Keep the Python application running and the computer awake. The browser may be closed. The launcher starts the scheduler automatically; enabling alerts schedules the first check immediately. Each later attempt is due ten minutes after the previous start. A running manual or scheduled check postpones the next attempt; the app does not overlap checks or replay a backlog of missed intervals. Provider cooldowns and scan limits still apply.
+Keep the Python application running and the computer awake. The browser may be closed. The launcher starts the scheduler automatically. Companies become eligible on a staggered schedule, with a default minimum of 15 minutes between starts for the same company. Up to four companies crawl in parallel subject to upstream pacing and cooldowns. Missed scheduled runs coalesce into one pending run. Telegram batches eligible results separately.
 
 Each run recalculates **yesterday in Asia/Kolkata**, covering yesterday and today. Applied, undated, older, and future-dated jobs do not trigger alerts. Existing saved jobs become the baseline the first time you enable alerts, so the current collection is not sent as a backlog. Once enabled, a job first seen in a later manual or scheduled crawl can qualify when encountered by the saved alert search. An existing job can alert again when its verified employer update advances. Local content changes never trigger an update alert.
 

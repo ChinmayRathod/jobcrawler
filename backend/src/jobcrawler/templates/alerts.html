@@ -16,12 +16,13 @@
       <a class="nav-item" href="/applied"><span aria-hidden="true">✓</span> Applied jobs</a>
       <a class="nav-item active" href="/alerts"><span aria-hidden="true">♧</span> Telegram alerts</a>
       <a class="nav-item" href="/#history"><span aria-hidden="true">◷</span> Check history</a>
+      <a class="nav-item" href="/diagnostics">Diagnostics</a>
     </nav>
     <div class="sidebar-bottom"><span class="local-dot"></span> Local workspace<p>Keep the application running<br>and your computer awake for alerts.</p><span class="version">JOB SCOUT / 01</span></div>
   </aside>
   <main>
     <header class="topbar"><span>Workspace <span class="slash">/</span> <strong>Telegram alerts</strong></span><span class="local-pill"><i></i> Saved locally</span></header>
-    <section class="intro"><div class="eyebrow">YOUR NEXT OPPORTUNITY, DELIVERED.</div><h1>Stay in the loop.<br><span>Let new roles come to you.</span></h1><p>A digest of newly discovered jobs and employer updates. Checked every 10 minutes while this application is running.</p></section>
+    <section class="intro"><div class="eyebrow">YOUR NEXT OPPORTUNITY, DELIVERED.</div><h1>Stay in the loop.<br><span>Let new roles come to you.</span></h1><p>A digest of newly discovered jobs and employer updates. Checks run on each company’s schedule while this application is running.</p></section>
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
     <section class="stats" aria-label="Alert status">
       <div><span class="stat-label">Schedule</span><strong class="time-stat" id="schedule-state">Loading…</strong><span class="stat-note" id="next-check"></span></div>
@@ -54,7 +55,7 @@
         </div>
         <div class="alert-actions"><button type="button" class="secondary" id="find-chat">Find my chat</button><label id="chat-choice-label" hidden>Choose your chat<select id="chat-choice"><option value="">Choose your private chat</option></select></label><button type="button" class="secondary" id="test-telegram">Send test message</button></div>
       </section>
-      <section class="alert-save"><label class="checkbox"><input type="checkbox" id="alerts-enabled"> Enable checks and Telegram notifications every 10 minutes</label><div class="alert-actions"><button class="secondary" id="check-now" type="button">Check saved search now</button><button class="primary" type="submit" id="save-alerts">Save alert settings</button></div><p id="save-hint" class="date-hint">Changes take effect when saved. Your browser can be closed; the Python application must stay running.</p></section>
+      <section class="alert-save"><label class="checkbox"><input type="checkbox" id="alerts-enabled"> Enable scheduled checks and Telegram notifications</label><div class="alert-actions"><button class="secondary" id="check-now" type="button">Check saved search now</button><button class="primary" type="submit" id="save-alerts">Save alert settings</button></div><p id="save-hint" class="date-hint">Changes take effect when saved. Your browser can be closed; the Python application must stay running.</p></section>
       </fieldset>
     </form>
     <section class="history"><div class="section-heading"><div><span class="step-label">YOUR ACTIVITY</span><h2>Notification history</h2></div><span class="source-note">Last 30 deliveries · India time</span></div><p class="date-hint">Temporary failures retry up to five attempts. If delivery is uncertain, check Telegram before retrying; another send could duplicate a message.</p><div id="delivery-history"><p class="history-empty">No messages yet.</p></div></section>

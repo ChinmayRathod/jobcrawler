@@ -36,9 +36,9 @@ Maintain Job Scout, a local Python application for crawling employer careers sit
 - Keep Windows setup in `start-app.bat`; `start-app.cmd` is a compatibility entry point. Resolve the project relative to the launcher, validate Python 3.11+, recreate environments on new devices, preserve local data, and never copy or print Telegram secrets.
 - Keep Windows start/stop instructions in `WINDOWS.md`. `stop-app.bat` uses `scripts/stop-app.ps1` to match this project's virtual-environment executable and the exact web module before stopping its process tree. Never terminate all Python processes or an arbitrary port owner; stopping must preserve saved data and alert preferences.
 - Keep the app bound to loopback, serve local assets, render descriptions as text, and require the local action token for POST requests. Do not turn on Flask debug mode in the launcher.
-- Reserve the `all` company selection for sequential batch checks. Keep job identities company-qualified, report per-company failures, respect each provider's cooldown, and interpret the job limit per company.
+- Use the bounded CheckRunner pool for `all` company checks. Keep job identities company-qualified, report per-company failures, respect each provider's cooldown, and interpret the job limit per company.
 - Opt-in crawlers may expose provider-owned `search_state` and small `scan_progress` metadata. CheckRunner persists continuation per company and search criteria in `crawler_search_state`; cutoffs and per-run budgets do not reset it. Commit continuation only after fetched snapshots are saved. Meta tracks remaining IDs, handles sitemap changes, and prioritizes new IDs while preserving its request cap.
-- The workspace refreshes while idle as well as during checks, so scheduled results replace stale notices. Include the check time in summaries and keep original history intact.
+- The workspace refreshes while idle as well as during checks, so scheduled results replace stale notices. Include the check time in summaries and retain eligible history for 30 India calendar dates.
 - Keep applied status in `job_state`, separate from crawled details. Refreshing jobs must never clear an applied mark; the main collection hides applied jobs and the Applied page supports undo.
 - Label locally observed updates as “Updated here.” Change that timestamp only for first saves or changed core job fields, never for an identical crawl or optional insight differences. Do not claim it is an employer-update date.
 
@@ -46,12 +46,12 @@ Maintain Job Scout, a local Python application for crawling employer careers sit
 - Keep verified date-only values in `posted_on` / `employer_updated_on`; do not invent UTC instants. Preserve nulls for unverified source dates.
 - Persist all fetched snapshots; filtered results separate matching and undated jobs while keeping older jobs in storage. Preserve scan caps, and do not stop on the first older posting when recent employer updates may appear later.
 - Schema 1.1 adds employer date fields and filter summaries. Database migrations are additive; Applied history stays independent of the Opportunities date filter.
-- Telegram automation lives in `alerts.py`, using the same `CheckRunner` as manual searches. Keep one worker and one application process per database; never queue overlapping checks or ignore provider cooldowns.
+- Telegram automation lives in `alerts.py`, using the same `CheckRunner` as manual searches. Keep one application process per database and one active crawl per company. Preserve upstream cooldowns and durable alert observations on restart.
 - Recalculate `yesterday()` for every scheduled run. Persist alert observations and delivery events atomically, keeping a monotonic employer-update baseline separate from the replaceable job snapshot. First enable baselines existing jobs; UI first-insert semantics remain unchanged.
-- Deduplicate by stable job identity plus `notification_key()` employer version. Recheck applied state, dates, and settings revision before every send; never alert on local timestamps or undated jobs.
+- Deduplicate by stable job identity plus `notification_key()` employer version. Recheck applied state, dates, and settings revision before every send; never use local timestamps as employer dates. Allow undated jobs through the new-job path only.
 - Persist outbox attempts and receipts. Honor Telegram retry delays; after ambiguous HTTP outcomes or a crash during sending, mark delivery uncertain and require explicit manual retry. Telegram sendMessage has no idempotency key: do not claim exactly-once delivery.
 - Keep bot secrets out of SQLite, JSON responses, message history, and logs. Use `telegram_token.py` (Windows DPAPI or environment override), fixed Telegram endpoints, bounded timeouts, and sanitized transport errors. Never log an HTTP URL containing a bot token.
-- Alert settings and outbox migrations are additive. Preserve identities, application marks, checks, and successful event keys. Offline tests inject Telegram transport and a clock; never send real notifications as part of tests.
+- Alert settings and outbox migrations are additive. Preserve identities, application marks, active checks, and alert deduplication keys. Follow the documented retention policy for historical rows. Offline tests inject Telegram transport and a clock; never send real notifications as part of tests.
 
 ## Validation
 

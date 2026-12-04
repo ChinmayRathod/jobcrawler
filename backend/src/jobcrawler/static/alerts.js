@@ -46,7 +46,7 @@ function render(value, fillForm = false) {
   $('token-state').textContent = value.token_configured ? (value.token_source === 'environment' ? 'Token set in environment' : 'Token saved on this device') : 'No token saved';
   $('bot-token').placeholder = value.token_configured ? 'Saved · leave blank to keep' : 'Paste your bot token';
   $('bot-token').disabled = value.token_source === 'environment';
-  $('schedule-state').textContent = !value.worker_running ? 'Worker stopped' : !value.enabled ? 'Paused' : value.current_check ? 'Checking…' : value.waiting_for_check ? 'Waiting for check' : 'Every 10 minutes';
+  $('schedule-state').textContent = !value.worker_running ? 'Worker stopped' : !value.enabled ? 'Paused' : value.current_check ? 'Checking…' : value.waiting_for_check ? 'Waiting for check' : 'Scheduled';
   $('next-check').textContent = value.enabled ? `Next attempt: ${when(value.next_run_at)} · since ${value.since_date}` : 'Save your setup, test it, then enable alerts.';
   $('last-success').textContent = when(value.last_success_at);
   $('last-check-status').textContent = value.last_check_status ? `Last attempt: ${value.last_check_status} · ${when(value.last_check_at)}` : 'No scheduled check yet';

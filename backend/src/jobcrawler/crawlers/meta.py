@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 from ..text import html_to_text
-from .base import CrawlerError, RetryableCrawlerError
+from .base import CrawlBudgetReached, CrawlerError, RetryableCrawlerError
 from .common import HttpCrawler, identity, make_job, obj, rows, text, timestamp, unique
 from .parameters import integer
 from .public_feeds import embedded_json, matches
@@ -57,7 +57,7 @@ class MetaCrawler(HttpCrawler):
             self.scan_progress["examined"] += 1
             try:
                 job = self.fetch_job(job_id)
-            except RetryableCrawlerError:
+            except (CrawlBudgetReached, RetryableCrawlerError):
                 # Retry the same candidate after the provider's cooldown.
                 raise
             except CrawlerError:

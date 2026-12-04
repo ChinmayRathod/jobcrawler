@@ -1,0 +1,132 @@
+Once a day, research publicly listed recruiting contacts for the employers below. Prioritize Talent Acquisition and technical recruiting teams hiring for SDE II, Software Engineer II, and equivalent mid-level software engineering roles based in India or explicitly open to remote workers in India.
+
+Use official company careers pages, employer job listings, and official contact pages. Include a shared Talent Acquisition, recruiting, or HR email only if the cited page visibly publishes that exact address for recruiting. Prefer India engineering recruiting inboxes, and label global inboxes as global. Skip guessed addresses, named employees' direct inboxes, personal emails, and addresses reserved for accommodations or application support. If there is no published recruiting email, include the official recruiting contact form or careers page in a separate field.
+
+Check 20 employers per day in the order below. Save the date, findings, and last employer checked. Resume with the next employer on the following run. After all 121 employers have been checked, start another pass to find new or changed contacts. If there is no previous log, begin at the top and label the first report as the baseline.
+
+Report the employer, published email, India or global scope, official source URL, and date checked in Asia/Kolkata. Deduplicate by employer and email. Highlight new or changed contacts and summarize which employers had no published recruiting email or could not be checked. Research and report only. Do not send emails or submit contact forms.
+
+EMPLOYERS ALREADY IN JOB SCOUT (21)
+Microsoft
+Oracle
+Amazon
+JPMorgan Chase
+Goldman Sachs
+American Express
+Walmart
+Visa
+Adobe
+Atlassian
+Uber
+ServiceNow
+Meta
+Wells Fargo
+Rippling
+Mastercard
+Netflix
+eBay
+Stripe
+Airbnb
+Morgan Stanley
+
+CRAWLER EXPANSION TARGETS (100)
+Broadcom
+LinkedIn
+Databricks
+Moloco
+Rubrik
+DocuSign
+GitLab
+Coupang
+Wayfair
+Deel
+Confluent
+Apple
+Coinbase
+Apollo.io
+Indeed
+Millennium
+Blink Health
+Google
+NVIDIA
+Intuit
+Salesforce
+Snowflake
+Palo Alto Networks
+CrowdStrike
+Cloudflare
+MongoDB
+Bloomreach
+Twilio
+PayPal
+Flipkart
+PhonePe
+Razorpay
+Meesho
+Swiggy
+DoorDash
+Okta
+Workday
+Cisco
+Arista Networks
+F5
+Zscaler
+Nutanix
+Pure Storage
+NetApp
+Commvault
+Cohesity
+Druva
+Veeam
+Dynatrace
+New Relic
+Elastic
+Grafana Labs
+GitHub
+Akamai
+Canonical
+Red Hat
+SAP
+IBM
+AMD
+Qualcomm
+Arm
+Intel
+Synopsys
+Cadence
+Siemens EDA
+Autodesk
+MathWorks
+Expedia Group
+Booking.com
+Qualtrics
+Grab
+Firstwork
+MakeMyTrip
+Dream Sports
+Groww
+CRED
+Navi
+Zerodha
+Juspay
+Cashfree Payments
+Pine Labs
+Zeta
+Freshworks
+Postman
+BrowserStack
+Chargebee
+Harness
+Whatfix
+Glean
+Observe.AI
+Turing
+Remote
+Sardine
+Skyflow
+Graviton Research Capital
+Tower Research Capital
+Quadeye
+D. E. Shaw India
+Arcesium
+WorldQuant

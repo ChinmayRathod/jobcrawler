@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Scout · Diagnostics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='diagnostics.js') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">j.</span>job scout<span class="brand-dot">●</span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-item" href="/">Opportunities</a>
+      <a class="nav-item" href="/applied">Applied jobs</a>
+      <a class="nav-item" href="/alerts">Telegram alerts</a>
+      <a class="nav-item active" href="/diagnostics" aria-current="page">Diagnostics</a>
+    </nav>
+  </aside>
+  <main class="diagnostics">
+    <header class="topbar"><span>Workspace / <strong>Diagnostics</strong></span><span class="local-pill"><i></i> Read-only</span></header>
+    <section class="intro"><h1>Crawl diagnostics</h1><p>See which companies are running, when scheduled crawls are eligible, and how recent checks ended.</p></section>
+    <p id="diagnostics-state" role="status">Loading crawl status…</p>
+    <section class="search-panel" aria-labelledby="workers-title">
+      <h2 id="workers-title">Workers</h2>
+      <p id="worker-capacity">Unknown</p>
+      <p id="running-companies"></p>
+    </section>
+    <section class="search-panel" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Schedule and cooldowns</h2>
+      <div class="diagnostics-table"><table>
+        <thead><tr><th scope="col">Company</th><th scope="col">Scheduled eligibility</th><th scope="col">Cooldown until</th></tr></thead>
+        <tbody id="diagnostics-schedule"></tbody>
+      </table></div>
+    </section>
+    <section class="search-panel" aria-labelledby="recent-title">
+      <h2 id="recent-title">Recent company crawls</h2>
+      <p id="empty-checks" hidden>No company checks have finished yet.</p>
+      <div class="diagnostics-table"><table>
+        <thead><tr><th scope="col">Company</th><th scope="col">Outcome</th><th scope="col">Finished</th><th scope="col">Requests</th><th scope="col">Elapsed</th><th scope="col">Check ID</th></tr></thead>
+        <tbody id="diagnostics-checks"></tbody>
+      </table></div>
+    </section>
+  </main>
+</body>
+</html>

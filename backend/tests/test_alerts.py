@@ -142,15 +142,21 @@ class AlertTests(unittest.TestCase):
         self.finish([replace(job, employer_updated_on='2026-09-22')])
         self.assertEqual(len(self.telegram.sent), 2)
 
-    def test_eligibility_excludes_applied_missing_old_and_future(self):
+    def test_eligibility_includes_undated_and_excludes_applied_old_and_future(self):
         self.enable()
-        jobs = [self.job('applied'), replace(self.job('undated'), posted_on=None),
+        jobs = [replace(self.job('applied'), posted_on=None), replace(self.job('undated'), posted_on=None),
                 replace(self.job('older'), posted_on='2026-09-20'),
                 replace(self.job('future'), posted_on='2026-09-23')]
         self.save_job(jobs[0], applied=True)
         self.finish(jobs)
-        self.assertFalse(self.telegram.sent)
-        self.assertFalse(self.manager.status()['history'])
+        self.assertEqual(len(self.telegram.sent), 1)
+        message = self.telegram.sent[0][1]
+        self.assertIn("/undated", message)
+        self.assertIn("Posted: unavailable", message)
+        for key in ("applied", "older", "future"):
+            self.assertNotIn("/" + key, message)
+        self.finish(jobs)
+        self.assertEqual(len(self.telegram.sent), 1)
 
     def test_local_content_change_is_not_an_employer_update(self):
         job = self.job()
@@ -163,7 +169,7 @@ class AlertTests(unittest.TestCase):
         self.enable()
         self.finish([replace(self.job(), posted_on=None)])
         self.finish([self.job()])
-        self.assertFalse(self.telegram.sent)
+        self.assertEqual(len(self.telegram.sent), 1)
 
     def test_old_update_does_not_qualify_only_because_posting_is_recent(self):
         self.save_job(self.job())

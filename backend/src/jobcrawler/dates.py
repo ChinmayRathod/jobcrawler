@@ -105,7 +105,8 @@ def employer_update_advanced(previous, current) -> bool:
     return _day(new) > _day(old)
 
 
-def notification_key(job, since_date: str, *, applied: bool = False, now: datetime | None = None):
+def notification_key(job, since_date: str, *, applied: bool = False,
+                     include_undated: bool = False, now: datetime | None = None):
     """Stable delivery key for the notification ledger, not a send operation.
 
     The sender must persist successful keys and retry pending deliveries. Date-only
@@ -113,7 +114,10 @@ def notification_key(job, since_date: str, *, applied: bool = False, now: dateti
     """
     validate_since_date(since_date)
     now = now or now_utc()
-    if applied or since_date is None or classify(job, since_date, now=now) != "matching":
+    if applied or since_date is None:
+        return None
+    category = classify(job, since_date, now=now)
+    if category != "matching" and not (include_undated and category == "undated"):
         return None
     updated = employer_value(job, "employer_updated")
     version = updated.isoformat() if updated is not None and _current(updated, now) else "published"

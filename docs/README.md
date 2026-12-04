@@ -10,3 +10,4 @@
 | Configure and operate scheduled alerts | [Telegram alerts](telegram-alerts.md) |
 | Maintain individual features | [Technical notes and memory](../features/README.md) |
 | Find historical provider evidence | [Research index](../research/README.md) |
+| Implement parallel crawling | [Implementation plan](parallel-crawling-plan.md), [scheduling glossary](../GLOSSARY.md) |

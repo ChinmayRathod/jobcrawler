@@ -165,7 +165,10 @@ class HttpCrawler(JobCrawler):
                         if type(status) is int:
                             statuses.append(status)
             if 429 in statuses:
-                raise RateLimitError(f"{self.company} API is rate limiting requests (429)")
+                target = getattr(response, "url", None) or url
+                adapter = self.session.get_adapter(target) if self._owns_session else None
+                delay = adapter.pacer.cooldown(adapter.pacer.group(target), None) if hasattr(adapter, "pacer") else 60
+                raise RateLimitError(f"{self.company} API is rate limiting requests (429)", delay)
             reason = " (job unavailable, 404)" if 404 in statuses else ""
             raise CrawlerError(f"{self.company} reported an API error{reason}")
         return data

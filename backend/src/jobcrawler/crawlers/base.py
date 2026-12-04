@@ -8,6 +8,10 @@ class CrawlerError(Exception):
     """An upstream request failed or the provider response changed."""
 
 
+class CrawlBudgetReached(CrawlerError):
+    """A crawl ended at an application budget or shutdown boundary."""
+
+
 class RetryableCrawlerError(CrawlerError):
     """Stop this provider's check and wait before another attempt."""
 

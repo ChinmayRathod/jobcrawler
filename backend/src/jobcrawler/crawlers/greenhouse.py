@@ -10,6 +10,7 @@ from .public_feeds import matches, public_url
 
 
 class GreenhouseCrawler(HttpCrawler):
+    HOST = "boards-api.greenhouse.io"
     BOARD = ""
     PUBLIC_HOSTS = set()
 

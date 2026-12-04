@@ -3,10 +3,11 @@
 from dataclasses import asdict, dataclass, field
 from collections.abc import Callable
 
-from .crawlers.base import CrawlerError, JobCrawler, RetryableCrawlerError
+from .crawlers.base import CrawlBudgetReached, CrawlerError, JobCrawler, RetryableCrawlerError
 from .models import SavedJob, SearchRequest
 from .repository import JobRepository
 from .dates import classify, now_utc
+
 
 
 @dataclass(frozen=True)
@@ -75,6 +76,8 @@ def crawl(
                 job = crawler.fetch_job(job_id, location=request.location)
                 if job.company != crawler.company or job.job_id != job_id:
                     raise CrawlerError("Crawler returned a job with a mismatched identity")
+            except CrawlBudgetReached:
+                raise
             except CrawlerError as exc:
                 result.errors.append(CrawlFailure("details", job_id, str(exc)))
                 if isinstance(exc, RetryableCrawlerError):
@@ -99,11 +102,14 @@ def crawl(
                 break
             if len(seen) >= request.max_jobs:
                 break
+    except CrawlBudgetReached as exc:
+        result.scan_limit_reached = True
+        result.warnings.append(str(exc))
     except CrawlerError as exc:
         result.errors.append(CrawlFailure("search", None, str(exc)))
         if isinstance(exc, RetryableCrawlerError):
             result.retry_after = exc.retry_after
-    result.warnings = list(crawler.warnings)
+    result.warnings.extend(crawler.warnings)
     result.scan_limit_reached = result.scan_limit_reached or crawler.scan_limit_reached
     result.scan_progress = crawler.scan_progress
     return result

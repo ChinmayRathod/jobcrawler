@@ -4,12 +4,13 @@ import tempfile
 import threading
 import time
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from contextlib import redirect_stderr
 from unittest.mock import patch
 
 from jobcrawler.crawlers.base import CrawlerError, JobCrawler, RateLimitError, RetryableCrawlerError
-from jobcrawler.models import Job
+from jobcrawler.models import Job, utc_now
 from jobcrawler.repository import JobRepository
 from jobcrawler.web import create_app, main
 
@@ -67,6 +68,92 @@ class WebTests(unittest.TestCase):
             "query": "Software Engineer II", "location": "india", "max_jobs": 25, "include_remote": True, "since_date": None,
         })
         self.assertFalse(companies[0]["supports_remote_filter"])
+
+    def test_diagnostics_reports_progress_and_safe_logs(self):
+        entered = threading.Event()
+        release = threading.Event()
+
+        class BlockingCrawler(ExampleCrawler):
+            def search(self, request):
+                entered.set()
+                if not release.wait(5):
+                    raise AssertionError("Test did not release the crawler")
+                return super().search(request)
+
+        self.providers["microsoft"] = BlockingCrawler
+        page = self.client.get("/diagnostics")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Recent company crawls", page.data)
+        self.assertIn(b"diagnostics.js", page.data)
+        self.assertEqual(self.client.get("/api/diagnostics").get_json()["recent"], [])
+        self.assertEqual(self.client.post("/api/diagnostics", headers=self.headers).status_code, 405)
+
+        with self.assertLogs("jobcrawler.checks") as logs:
+            try:
+                check_id = self.start(query="private-search-sentinel").get_json()["id"]
+                self.assertTrue(entered.wait(5))
+                active = self.client.get("/api/diagnostics").get_json()
+                self.assertEqual(active["worker_capacity"], 4)
+                self.assertEqual(active["running"], [{"company": "microsoft", "name": "Microsoft"}])
+            finally:
+                release.set()
+            self.finish(check_id)
+        response = self.client.get("/api/diagnostics")
+        result = response.get_json()
+        self.assertEqual(result["running"], [])
+        self.assertEqual(result["recent"][0]["id"], check_id)
+        self.assertEqual(result["recent"][0]["status"], "complete")
+        self.assertEqual(result["recent"][0]["http_attempts"], 0)
+        output = "\n".join(logs.output)
+        self.assertIn("crawl.started", output)
+        self.assertIn("crawl.finished", output)
+        self.assertIn(check_id, output)
+        self.assertNotIn("private-search-sentinel", output + response.get_data(as_text=True))
+        self.assertNotIn("https://example.com", output + response.get_data(as_text=True))
+
+    def test_diagnostics_reports_cooldowns_without_exception_values(self):
+        class ProblemCrawler(ExampleCrawler):
+            def search(self, request):
+                raise RuntimeError("https://example.test/secret-token")
+
+        self.providers["microsoft"] = ProblemCrawler
+        with self.assertLogs("jobcrawler.checks") as logs:
+            check_id = self.start().get_json()["id"]
+            self.assertEqual(self.finish(check_id)["status"], "failed")
+        self.assertIn("error_type=RuntimeError", "\n".join(logs.output))
+        self.assertNotIn("secret-token", "\n".join(logs.output))
+
+        class CoolingCrawler(ExampleCrawler):
+            def search(self, request):
+                raise RateLimitError("Try again later", 60)
+
+        self.providers["microsoft"] = CoolingCrawler
+        self.finish(self.start().get_json()["id"])
+        result = self.client.get("/api/diagnostics").get_json()
+        self.assertIsNotNone(result["schedule"][0]["retry_at"])
+        self.assertEqual(result["recent"][0]["status"], "failed")
+
+    def test_manual_check_queues_alerts_using_telegram_eligibility(self):
+        class ManualCrawler(ExampleCrawler):
+            def fetch_job(self, job_id, *, location=""):
+                job = super().fetch_job(job_id, location=location)
+                return replace(job, posted_on="2020-01-01") if job_id == "102" else job
+
+        self.providers["microsoft"] = ManualCrawler
+        manager = self.app.extensions["alert_manager"]
+        with patch.object(manager.tokens, "get", return_value="configured"), \
+             patch.object(manager.telegram, "send", return_value=1) as send, \
+             patch.object(self.runner, "scheduled_due", return_value=[]):
+            manager.save({"enabled": True, "chat_id": "123"})
+            check = self.finish(self.start().get_json()["id"])
+            self.assertEqual(check["matched"], 2)
+            manager.tick()
+            manager.tick()
+
+        send.assert_called_once()
+        message = send.call_args.args[2]
+        self.assertIn("https://example.com/101", message)
+        self.assertNotIn("https://example.com/102", message)
 
     def test_company_defaults_reach_background_crawler_and_explicit_inputs_win(self):
         received = []
@@ -201,8 +288,8 @@ class WebTests(unittest.TestCase):
         self.assertEqual(response.status_code, 429)
         self.assertIn("cooling down", response.get_json()["error"])
         combined = self.finish(self.start(company="all").get_json()["id"])
-        self.assertEqual(combined["status"], "failed")
-        self.assertIn("cooling down", combined["errors"][0]["message"])
+        self.assertEqual(combined["status"], "deferred")
+        self.assertIn("cooling down", combined["warnings"][0]["message"])
         self.assertEqual(combined["checked"], 0)
 
     def test_busy_check_rejects_duplicate_start_and_exposes_progress(self):
@@ -377,7 +464,7 @@ class WebTests(unittest.TestCase):
         self.assertEqual(result["checked"], 1)
         self.assertEqual(result["saved_jobs"], [{"company": "amazon", "job_id": "101"}])
         self.assertEqual(attempts, ["microsoft"])
-        self.assertEqual(result["company_results"][0]["status"], "failed")
+        self.assertEqual(result["company_results"][0]["status"], "deferred")
 
     def test_batch_busy_state_is_parent_not_individual_child(self):
         release = threading.Event()
@@ -398,7 +485,7 @@ class WebTests(unittest.TestCase):
             release.set()
         self.finish(started["id"])
 
-    def test_old_check_schema_is_migrated_without_losing_history(self):
+    def test_old_check_schema_is_migrated_and_recent_history_is_preserved(self):
         import sqlite3
         old_path = Path(self.directory.name) / "old.sqlite3"
         with sqlite3.connect(old_path) as connection:
@@ -406,12 +493,15 @@ class WebTests(unittest.TestCase):
                 parameters TEXT NOT NULL, status TEXT NOT NULL, started_at TEXT NOT NULL,
                 finished_at TEXT, summary TEXT NOT NULL)""")
             connection.execute("""INSERT INTO checks VALUES ('old', 'microsoft', '{}', 'complete',
-                '2024-01-01', '2024-01-01', '{"new_job_ids": ["101"], "saved_job_ids": ["101"]}')""")
+                ?, ?, '{"new_job_ids": ["101"], "saved_job_ids": ["101"]}')""", (utc_now(), utc_now()))
+            connection.execute("""INSERT INTO checks VALUES ('expired', 'microsoft', '{}', 'complete',
+                '2024-01-01', '2024-01-01', '{}')""")
         connection.close()
         migrated = create_app(old_path, providers=self.providers)
         self.addCleanup(migrated.extensions["check_runner"].close)
         old = migrated.extensions["check_runner"].get("old")
         self.assertIsNone(old["parent_id"])
+        self.assertIsNone(migrated.extensions["check_runner"].get("expired"))
         self.assertEqual(old["new_jobs"], [{"company": "microsoft", "job_id": "101"}])
 
 

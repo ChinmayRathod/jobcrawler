@@ -56,13 +56,16 @@ CREATE TABLE IF NOT EXISTS job_state (
 
 
 class JobRepository:
-    def __init__(self, path: str | Path = "data/jobs.sqlite3") -> None:
+    def __init__(self, path: str | Path = "data/jobs.sqlite3", *, initialize=True, observation=None) -> None:
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(str(path), timeout=30)
         self.connection.row_factory = sqlite3.Row
+        self.observation = observation
         try:
             self.connection.execute("PRAGMA foreign_keys = ON")
+            if not initialize:
+                return
             self.connection.executescript(_SCHEMA)
             columns = {row["name"] for row in self.connection.execute("PRAGMA table_info(job_details)")}
             with self.connection:
@@ -117,6 +120,11 @@ class JobRepository:
                        ON CONFLICT(job_record_id) DO UPDATE SET content_updated_at = excluded.content_updated_at""",
                     (local_id, job.fetched_at),
                 )
+            if self.observation:
+                check_id, revision, cutoff = self.observation
+                self.connection.execute("""INSERT INTO crawl_observations
+                    (check_id, job_record_id, revision, cutoff, snapshot) VALUES (?, ?, ?, ?, ?)""",
+                    (check_id, local_id, revision, cutoff, json.dumps(job.to_dict())))
         return SavedJob(id=local_id, job=job, is_new=is_new, is_employer_updated=employer_updated)
 
     def list_jobs(self, company: str | None = None, *, applied: bool | None = False,
@@ -201,6 +209,11 @@ class JobRepository:
         for column in _JSON_COLUMNS:
             if values[column] is not None:
                 values[column] = json.loads(values[column])
+            if self.observation:
+                check_id, revision, cutoff = self.observation
+                self.connection.execute("""INSERT INTO crawl_observations
+                    (check_id, job_record_id, revision, cutoff, snapshot) VALUES (?, ?, ?, ?, ?)""",
+                    (check_id, local_id, revision, cutoff, json.dumps(job.to_dict())))
         return SavedJob(id=local_id, job=Job(**values))
 
     def close(self) -> None:

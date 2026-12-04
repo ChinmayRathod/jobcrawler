@@ -65,7 +65,7 @@ function renderNotice() {
   } else if (state.active) {
     notice.classList.add("running");
     notice.textContent = state.active.company === "all"
-      ? `Checking all companies · ${state.active.companies_done} of ${state.active.companies_total} finished. ${state.active.current_company ? `Now checking ${companyName(state.active.current_company)}. ` : ""}${state.active.checked} roles checked so far.`
+      ? `Checking all companies · ${state.active.companies_done} of ${state.active.companies_total} finished. ${state.active.active_companies?.length ? `Now checking ${state.active.active_companies.map(companyName).join(", ")}. ` : ""}${state.active.checked} roles checked so far.`
       : `Checking ${companyName(state.active.company)} · ${state.active.checked} of up to ${state.active.max_jobs} roles checked. You can browse your saved jobs while this runs.`;
   } else if (!check) {
     notice.hidden = true;

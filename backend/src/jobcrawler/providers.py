@@ -1,6 +1,6 @@
 """Shared provider registry for both the UI and the CLI."""
 
-from backend.src.jobcrawler.crawlers.morgan_stanley import MorganStanleyCrawler
+from .crawlers.morgan_stanley import MorganStanleyCrawler
 
 from .crawlers.microsoft import MicrosoftCrawler
 from .crawlers.oracle import OracleCrawler

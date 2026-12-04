@@ -2,6 +2,8 @@
 
 import argparse
 import atexit
+import json
+import logging
 import secrets
 import socket
 import sqlite3
@@ -16,24 +18,33 @@ from .checks import CheckRunner, CheckUnavailable
 from .alerts import AlertManager
 from .telegram import TelegramError
 from .crawlers.parameters import search_request
+from .logging_setup import configure_logging
 from .models import SearchRequest
 from .dates import INDIA, classify, now_utc, validate_since_date, yesterday
 from .providers import COMPANY_NAMES, CRAWLERS
 from .repository import JobRepository
 
 
-def create_app(database="data/jobs.sqlite3", *, providers=None, start_scheduler=False, telegram=None, tokens=None):
+logger = logging.getLogger("jobcrawler.web")
+
+
+def create_app(database="data/jobs.sqlite3", *, providers=None, start_scheduler=False, telegram=None, tokens=None,
+               crawl_workers=4, crawl_cadence=900, crawl_attempts=250, crawl_seconds=180, upstream_groups=None,
+               provider_limits=None):
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=4096, TRUSTED_HOSTS=["localhost", "127.0.0.1", "[::1]"],
                       LOCAL_TOKEN=secrets.token_urlsafe(32))
     database = str(Path(database).resolve())
     providers = CRAWLERS if providers is None else providers
-    runner = CheckRunner(database, providers)
+    runner = CheckRunner(database, providers, workers=crawl_workers, cadence=crawl_cadence,
+                         attempts=crawl_attempts, seconds=crawl_seconds, groups=upstream_groups,
+                         provider_limits=provider_limits)
     app.extensions["check_runner"] = runner
     atexit.register(runner.close)
     alerts = AlertManager(database, runner, telegram=telegram, tokens=tokens)
     app.extensions["alert_manager"] = alerts
     atexit.register(alerts.close)
+    alerts.prune_startup_history()
     if start_scheduler:
         alerts.start()
 
@@ -60,8 +71,13 @@ def create_app(database="data/jobs.sqlite3", *, providers=None, start_scheduler=
 
     @app.errorhandler(sqlite3.Error)
     def database_error(error):
-        app.logger.exception("Local database error")
+        logger.error("database.error error_type=%s", type(error).__name__)
         return jsonify(error="The local database is unavailable. Check the application terminal for details."), 500
+
+    @app.errorhandler(Exception)
+    def unexpected_error(error):
+        logger.error("web.error endpoint=%s error_type=%s", request.endpoint, type(error).__name__)
+        return jsonify(error="The local application could not complete the request."), 500
 
     def selected_company(value):
         if not isinstance(value, str) or (value != "all" and value not in providers):
@@ -128,6 +144,18 @@ def create_app(database="data/jobs.sqlite3", *, providers=None, start_scheduler=
             return jsonify(chats=alerts.telegram.chats(token))
         except (ValueError, TelegramError) as exc:
             return jsonify(error=str(exc)), 400
+
+    @app.get("/diagnostics")
+    def diagnostics_page():
+        return render_template("diagnostics.html")
+
+    @app.get("/api/diagnostics")
+    def diagnostics():
+        data = runner.diagnostics(alerts.scheduled_companies())
+        data["running"] = [{"company": key, "name": COMPANY_NAMES.get(key, key)} for key in data["running"]]
+        for item in (*data["schedule"], *data["recent"]):
+            item["name"] = COMPANY_NAMES.get(item["company"], item["company"])
+        return jsonify(data)
 
     @app.get("/api/companies")
     def companies():
@@ -217,7 +245,8 @@ def create_app(database="data/jobs.sqlite3", *, providers=None, start_scheduler=
                 raise ValueError("Remote exclusion is not supported by every company. Include remote when checking all companies.")
             options = SearchRequest(query.strip(), location.strip(), include_remote, limit,
                                     since_date=data.get("since_date", defaults.since_date))
-            check = runner.start(company, options)
+            revision, alert_companies = alerts.manual_capture_settings()
+            check = runner.start(company, options, revision=revision, alert_companies=alert_companies)
             return jsonify(check), 202
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
@@ -237,9 +266,39 @@ def main(argv=None):
     parser.add_argument("--db", default="data/jobs.sqlite3")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--open-browser", action="store_true")
+    parser.add_argument("--crawl-workers", type=int, default=4)
+    parser.add_argument("--crawl-cadence", type=int, default=900)
+    parser.add_argument("--crawl-attempts", type=int, default=250)
+    parser.add_argument("--crawl-seconds", type=int, default=180)
+    parser.add_argument("--crawl-config", type=Path, help="JSON file with upstream_groups and provider_limits")
+    parser.add_argument("--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="INFO")
+    parser.add_argument("--log-file", type=Path, default=Path("data/logs/job-scout.log"))
     args = parser.parse_args(argv)
+    if min(args.crawl_workers, args.crawl_cadence, args.crawl_attempts, args.crawl_seconds) < 1:
+        parser.error("Crawl worker count, cadence, and budgets must be positive.")
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
+    crawl_config = {}
+    if args.crawl_config:
+        try:
+            crawl_config = json.loads(args.crawl_config.read_text(encoding="utf-8-sig"))
+            if not isinstance(crawl_config, dict) or crawl_config.keys() - {"upstream_groups", "provider_limits"}:
+                raise ValueError("Use upstream_groups and provider_limits objects.")
+            groups = crawl_config.get("upstream_groups", {})
+            limits = crawl_config.get("provider_limits", {})
+            if not isinstance(groups, dict) or any(not host or not isinstance(group, str) or not group
+                                                   for host, group in groups.items()):
+                raise ValueError("Upstream groups must map hostnames to group names.")
+            if not isinstance(limits, dict) or any(
+                key not in CRAWLERS or not isinstance(limit, dict)
+                or limit.keys() - {"cadence", "attempts", "seconds"}
+                or any(type(value) is not int or value < 1 for value in limit.values())
+                for key, limit in limits.items()
+            ):
+                raise ValueError("Provider limits must map registered companies to positive integer budgets.")
+            crawl_config["upstream_groups"] = {host.lower(): group for host, group in groups.items()}
+        except (OSError, ValueError) as exc:
+            parser.error(f"Invalid crawl configuration: {exc}")
     # Windows can let Werkzeug processes share a port, leaving an older app
     # serving requests. Check before opening the database or browser.
     try:
@@ -253,7 +312,16 @@ def main(argv=None):
             "Stop the existing application with Ctrl+C in its terminal, then launch again. "
             "To use another port, pass --port with a different number."
         )
-    app = create_app(args.db, start_scheduler=True)
+    try:
+        configure_logging(args.log_level, args.log_file)
+    except OSError as exc:
+        parser.error(f"Cannot open the application log: {exc}")
+    logger.info("app.starting host=127.0.0.1 port=%d workers=%d cadence_seconds=%d attempt_budget=%d "
+                "time_budget_seconds=%d", args.port, args.crawl_workers, args.crawl_cadence,
+                args.crawl_attempts, args.crawl_seconds)
+    app = create_app(args.db, start_scheduler=True, crawl_workers=args.crawl_workers,
+                     crawl_cadence=args.crawl_cadence, crawl_attempts=args.crawl_attempts,
+                     crawl_seconds=args.crawl_seconds, **crawl_config)
     if args.open_browser:
         timer = threading.Timer(1, lambda: webbrowser.open(f"http://127.0.0.1:{args.port}"))
         timer.daemon = True
@@ -261,8 +329,10 @@ def main(argv=None):
     try:
         app.run(host="127.0.0.1", port=args.port, debug=False, use_reloader=False, threaded=True)
     finally:
+        logger.info("app.stopping")
         app.extensions["alert_manager"].close()
         app.extensions["check_runner"].close()
+        logger.info("app.stopped")
 
 
 if __name__ == "__main__":

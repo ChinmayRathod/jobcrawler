@@ -14,7 +14,7 @@ from urllib3.util.retry import Retry
 
 from ..models import Job, SearchRequest
 from ..text import html_to_text
-from .base import CrawlerError, JobCrawler, RateLimitError
+from .base import CrawlBudgetReached, CrawlerError, JobCrawler, RateLimitError, RetryableCrawlerError
 from .parameters import integer, merge_parameters, validate_request
 
 logger = logging.getLogger(__name__)
@@ -228,10 +228,12 @@ class MicrosoftCrawler(JobCrawler):
                     raise CrawlerError("Microsoft returned invalid insights")
                 skills = self._insight_names(insights.get("skills"))
                 titles = self._insight_names(insights.get("titles"))
+            except (CrawlBudgetReached, RetryableCrawlerError):
+                raise
             except CrawlerError as exc:
                 # Supplemental insights must not discard an otherwise valid job.
                 skills = titles = None
-                logger.warning("Insights unavailable for position %s: %s", job_id, exc)
+                logger.warning("crawl.insights_unavailable company=%s error_type=%s", self.company, type(exc).__name__)
         try:
             return Job(
                 company=self.company, job_id=job_id, title=title,

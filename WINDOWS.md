@@ -25,12 +25,12 @@ Stopping does **not** delete jobs, applied marks, search settings, or notificati
 
 The stop batch file terminates the process immediately. A running check will be marked interrupted on the next startup; jobs already committed remain saved. If a Telegram delivery was in flight, its status may become uncertain and need review in notification history before retrying.
 
-## Telegram checks every ten minutes
+## Scheduled Telegram checks
 
 1. Start the app and open **Telegram alerts**.
 2. Enter your bot token and select your chat. See [Telegram setup](docs/telegram-alerts.md) for creating a bot.
 3. Select companies, keywords, location, and the per-company job limit. Choose newly discovered jobs, newer employer updates, or both.
-4. Enable checks every ten minutes and save the settings.
+4. Enable scheduled checks and save the settings.
 
 The backend saves these preferences. It avoids overlapping checks and respects company cooldowns. Recent unapplied jobs qualify by employer dates; each scheduled run uses yesterday's date in India time. The UI shows schedule status, check results, and delivery history. Keep the app running, the computer awake, and internet connected for notifications.
 
@@ -52,6 +52,43 @@ To use a different port or database, choose the options at startup:
 ```
 
 Open `http://127.0.0.1:8001` in this example. The stop launcher stops all app instances launched through this project's environment, regardless of port. Run only one application instance per database.
+
+## Read the logs and inspect a crawl
+
+Open [Diagnostics](http://127.0.0.1:8000/diagnostics) from the sidebar. It refreshes automatically and shows worker use, active companies, scheduled eligibility, upstream cooldowns, and the 25 most recent finished company crawls. A check ID lets you match a row to the log. Unknown metrics on older checks mean those values were not recorded.
+
+The startup terminal and `data\logs\job-scout.log` show lifecycle messages. The file rotates at about 2 MB and keeps three older files. Follow it from another PowerShell window:
+
+```powershell
+Get-Content .\data\logs\job-scout.log -Tail 30 -Wait
+```
+
+For a one-worker comparison, stop the running app with **Ctrl+C**, then start it again:
+
+```powershell
+.\start-app.bat --crawl-workers 1
+```
+
+Use `--log-level DEBUG` for additional application detail or `--log-file "data\logs\pilot.log"` for a separate run log. Log timestamps use UTC. Diagnostics displays dates in your browser's time zone.
+
+History cleanup runs at app startup and on India date rollover. It retains 30 calendar dates of crawl and Telegram delivery history, including today. Saved jobs and applied marks remain in the database.
+
+## Verify safely
+
+From the project root after first setup, run:
+
+```powershell
+.\scripts\verify-app.ps1
+```
+
+The command runs named offline checks for concurrent workers, shared upstream cooldowns, restart recovery, Diagnostics, and safe logging. It prints **Verification passed** and exits with code `0` when all checks pass. A failing test reports its name and returns a nonzero exit code. The checks use temporary databases and simulated responses. You can run the command while the app is open.
+
+For all backend tests, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
+```
+
 
 ## Move to another Windows machine
 
