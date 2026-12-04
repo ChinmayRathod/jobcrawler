@@ -1,0 +1,32 @@
+{
+  "operationName": "GetRoles",
+  "query": "\n  query GetRoles($searchQueryInput: RoleSearchQueryInput!) {\n    roleSearch(searchQueryInput: $searchQueryInput) {\n      totalCount\n      items {\n        roleId\n        corporateTitle\n        jobTitle\n        jobFunction\n        locations {\n          primary\n          state\n          country\n          city\n        }\n        status\n        division\n        skills\n        jobType {\n          code\n          description\n        }\n        externalSource {\n          sourceId\n        }\n      }\n    }\n  }\n",
+  "variables": {
+    "searchQueryInput": {
+      "page": {
+        "pageSize": 2,
+        "pageNumber": 0
+      },
+      "sort": {
+        "sortStrategy": "POSTED_DATE",
+        "sortOrder": "DESC"
+      },
+      "filters": [
+        {
+          "filterCategoryType": "LOCATION",
+          "filters": [
+            {
+              "filter": "India",
+              "subFilters": []
+            }
+          ]
+        }
+      ],
+      "experiences": [
+        "EARLY_CAREER",
+        "PROFESSIONAL"
+      ],
+      "searchTerm": "software"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "oracle": {
+    "search": {
+      "method": "GET",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+      "params": {
+        "onlyData": "true",
+        "expand": "requisitionList",
+        "finder": "findReqs;siteNumber=CX_45001,keyword=software,location=India,limit=2,offset=0,sortBy=POSTING_DATES_DESC"
+      }
+    },
+    "detail": {
+      "method": "GET",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails",
+      "params": {
+        "onlyData": "true",
+        "expand": "all",
+        "finder": "ById;Id=336143,siteNumber=CX_45001"
+      }
+    }
+  },
+  "jpmorgan": {
+    "search": {
+      "method": "GET",
+      "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+      "params": {
+        "onlyData": "true",
+        "expand": "requisitionList",
+        "finder": "findReqs;siteNumber=CX_1001,keyword=software,location=India,limit=2,offset=0,sortBy=POSTING_DATES_DESC"
+      }
+    },
+    "detail": {
+      "method": "GET",
+      "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails",
+      "params": {
+        "onlyData": "true",
+        "expand": "all",
+        "finder": "ById;Id=210782649,siteNumber=CX_1001"
+      }
+    }
+  },
+  "amex": {
+    "search": {
+      "method": "GET",
+      "url": "https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+      "params": {
+        "onlyData": "true",
+        "expand": "requisitionList",
+        "finder": "findReqs;siteNumber=CX_1,keyword=software,location=India,limit=2,offset=0,sortBy=POSTING_DATES_DESC"
+      }
+    },
+    "detail": {
+      "method": "GET",
+      "url": "https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails",
+      "params": {
+        "onlyData": "true",
+        "expand": "all",
+        "finder": "ById;Id=26013075,siteNumber=CX_1"
+      }
+    }
+  },
+  "amazon": {
+    "search": {
+      "method": "GET",
+      "url": "https://www.amazon.jobs/en/search.json",
+      "params": {
+        "base_query": "software engineer",
+        "normalized_country_code[]": "IND",
+        "result_limit": 2,
+        "offset": 0,
+        "sort": "recent"
+      }
+    },
+    "detail": {
+      "method": "GET",
+      "url": "https://www.amazon.jobs/en/search.json",
+      "params": {
+        "job_id_icims[]": "10554622",
+        "result_limit": 1
+      }
+    }
+  },
+  "goldman_sachs": {
+    "search": {
+      "method": "POST",
+      "url": "https://api-higher.gs.com/gateway/api/v1/graphql",
+      "body_file": "bodies/goldman-search.json"
+    },
+    "detail": {
+      "method": "POST",
+      "url": "https://api-higher.gs.com/gateway/api/v1/graphql",
+      "body_file": "bodies/goldman-detail.json"
+    }
+  },
+  "walmart": {
+    "search": {
+      "method": "POST",
+      "url": "https://careers.walmart.com/api/graphql",
+      "body_file": "bodies/walmart-search.json"
+    },
+    "detail": {
+      "method": "POST",
+      "url": "https://careers.walmart.com/api/graphql",
+      "body_file": "bodies/walmart-detail.json"
+    }
+  }
+}

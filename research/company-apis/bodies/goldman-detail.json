@@ -1,0 +1,8 @@
+{
+  "operationName": "GetRoleById",
+  "query": "\n  query GetRoleById($externalSourceId: String!, $externalSourceFetch: Boolean) {\n    role(\n      externalSourceId: $externalSourceId\n      externalSourceFetch: $externalSourceFetch\n    ) {\n      roleId\n      corporateTitle\n      jobTitle\n      jobFunction\n      locations {\n        primary\n        state\n        country\n        city\n      }\n      division\n      descriptionHtml\n      jobType {\n        code\n        description\n      }\n      skillset\n      compensation {\n        minSalary\n        maxSalary\n        currency\n      }\n      applyActive\n      status\n      externalSource {\n        externalApplicationUrl\n        applyInExternalSource\n        sourceId\n        secondarySourceId\n      }\n    }\n  }\n",
+  "variables": {
+    "externalSourceId": "182439",
+    "externalSourceFetch": true
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="local-token" content="{{ token }}">
+  <title>Job Scout · Telegram alerts</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='alerts.js') }}" defer></script>
+</head>
+<body class="alerts-page">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">j.</span>job scout<span class="brand-dot">●</span></a>
+    <div class="workspace-label">PERSONAL WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="nav-item" href="/"><span aria-hidden="true">▦</span> Opportunities</a>
+      <a class="nav-item" href="/applied"><span aria-hidden="true">✓</span> Applied jobs</a>
+      <a class="nav-item active" href="/alerts"><span aria-hidden="true">♧</span> Telegram alerts</a>
+      <a class="nav-item" href="/#history"><span aria-hidden="true">◷</span> Check history</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span> Local workspace<p>Keep the application running<br>and your computer awake for alerts.</p><span class="version">JOB SCOUT / 01</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Workspace <span class="slash">/</span> <strong>Telegram alerts</strong></span><span class="local-pill"><i></i> Saved locally</span></header>
+    <section class="intro"><div class="eyebrow">YOUR NEXT OPPORTUNITY, DELIVERED.</div><h1>Stay in the loop.<br><span>Let new roles come to you.</span></h1><p>A digest of newly discovered jobs and employer updates. Checked every 10 minutes while this application is running.</p></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="stats" aria-label="Alert status">
+      <div><span class="stat-label">Schedule</span><strong class="time-stat" id="schedule-state">Loading…</strong><span class="stat-note" id="next-check"></span></div>
+      <div><span class="stat-label">Last successful check</span><strong class="time-stat" id="last-success">Not yet</strong><span class="stat-note" id="last-check-status"></span></div>
+      <div><span class="stat-label">Delivery queue</span><strong id="pending-count">0</strong><span class="stat-note" id="delivery-note">Waiting for your first digest</span></div>
+    </section>
+    <div id="check-error" class="notice error" role="status" hidden></div>
+    <form id="alert-form">
+      <fieldset id="alert-fields" disabled>
+      <section class="search-panel">
+        <div class="panel-heading"><div><span class="step-label">01 / YOUR SEARCH</span><h2>What should we look for?</h2></div><span class="source-note">Separate from one-off searches</span></div>
+        <fieldset class="company-picker"><legend>Companies</legend><div class="picker-actions"><button type="button" class="text-button" id="select-all">Select all</button><button type="button" class="text-button" id="clear-companies">Clear selection</button></div><div class="company-grid">
+          {% for company in companies %}<label class="checkbox"><input type="checkbox" name="companies" value="{{ company.id }}"> {{ company.name }}</label>{% endfor %}
+        </div></fieldset>
+        <div class="form-grid alert-search-grid">
+          <label>Job title or keywords<input id="alert-query" maxlength="200" placeholder="Any role"></label>
+          <label>Location<input id="alert-location" maxlength="200" placeholder="Anywhere"></label>
+          <label>Jobs to check per company<input type="number" id="alert-limit" min="1" max="200" required></label>
+        </div>
+        <div class="alert-switches"><label class="checkbox"><input type="checkbox" id="notify-new"> Newly discovered jobs</label><label class="checkbox"><input type="checkbox" id="notify-updates"> Newer employer updates</label></div>
+        <p class="date-hint">Yesterday and today, recalculated in India time for every check. Applied jobs and roles without employer dates are excluded. Existing saved jobs form your starting baseline; enabling alerts does not send your whole collection.</p>
+        <p class="date-hint">Keywords and location use each company's search. The job limit applies to each company; a bounded check may not cover every posting.</p>
+      </section>
+      <section class="search-panel telegram-panel">
+        <div class="panel-heading"><div><span class="step-label">02 / TELEGRAM</span><h2>Connect your chat</h2></div><span class="source-note" id="token-state">No token saved</span></div>
+        <ol class="setup-steps"><li>Open <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather in Telegram ↗</a>, send <code>/newbot</code>, and copy the bot token.</li><li>Open your new bot's chat and send <code>/start</code>. Paste the token below, then find and choose your private chat.</li><li>Save these settings and send a test message. Then enable alerts when you're ready.</li></ol>
+        <div class="form-grid telegram-grid">
+          <label>Bot token<input id="bot-token" type="password" autocomplete="new-password" maxlength="220" placeholder="Paste your bot token" spellcheck="false"><span class="field-hint">Leave blank to keep the saved token. Never included in job history.</span></label>
+          <label>Telegram chat ID<input id="chat-id" maxlength="21" inputmode="numeric" placeholder="Your numeric chat ID"><span class="field-hint">Use your own private chat, or a group you want to notify.</span></label>
+        </div>
+        <div class="alert-actions"><button type="button" class="secondary" id="find-chat">Find my chat</button><label id="chat-choice-label" hidden>Choose your chat<select id="chat-choice"><option value="">Choose your private chat</option></select></label><button type="button" class="secondary" id="test-telegram">Send test message</button></div>
+      </section>
+      <section class="alert-save"><label class="checkbox"><input type="checkbox" id="alerts-enabled"> Enable checks and Telegram notifications every 10 minutes</label><div class="alert-actions"><button class="secondary" id="check-now" type="button">Check saved search now</button><button class="primary" type="submit" id="save-alerts">Save alert settings</button></div><p id="save-hint" class="date-hint">Changes take effect when saved. Your browser can be closed; the Python application must stay running.</p></section>
+      </fieldset>
+    </form>
+    <section class="history"><div class="section-heading"><div><span class="step-label">YOUR ACTIVITY</span><h2>Notification history</h2></div><span class="source-note">Last 30 deliveries · India time</span></div><p class="date-hint">Temporary failures retry up to five attempts. If delivery is uncertain, check Telegram before retrying; another send could duplicate a message.</p><div id="delivery-history"><p class="history-empty">No messages yet.</p></div></section>
+    <footer class="page-footer"><span>Small steps. New possibilities.</span><span>Job Scout · Your local job workspace</span></footer>
+  </main>
+</body>
+</html>

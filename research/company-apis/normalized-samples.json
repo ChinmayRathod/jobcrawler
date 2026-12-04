@@ -1,0 +1,194 @@
+[
+  {
+    "schema_version": "1.0",
+    "company": "oracle",
+    "status": "complete",
+    "jobs": [
+      {
+        "id": 1,
+        "company": "oracle",
+        "job_id": "336143",
+        "title": "Software Developer 3 - Golang",
+        "description": "Here at OCI we’re building the world’s largest AI clusters and we’re the fastest at bringing them to the market. The AI Infrastructure organization at OCI is leading this effort by creating a GPU focused cloud with the latest hardware providing the best performance, efficiency, reliability, and scalability. This is your chance to be part of the AI revolution by creating systems that allow customers to scale from tens to thousands of GPUs without compromising performance. You will have the opportunity to work with cutting-edge technologies and make a significant impact on our organization's success.\nWe are looking for a highly skilled distributed systems engineer to scale and optimize AI infrastructure components like GPU control plane and GPU data plane that provide computing resources to customer AI workloads. You will provide technical leadership to the team and bring clarity to ambiguous problems and come up with innovative solutions. You will collaborate with cross-functional teams to enhance our AI infrastructure to deliver exceptional customer experience and peak performance.\nResponsibilities\nDesign and develop solutions to scale and optimize AI compute infrastructure components like GPU control plane and GPU data plane with the goal to optimize customer experience and customer workload performance on our AI infrastructure.\nDevelop “best-in-class” AI compute infrastructure for our customers by ensuring that the services and the components are well-defined and modularized, secure, reliable, diagnosable, actively monitored, compliant and reusable.\nCollaborate with cross-functional teams, including development, operations, and product management, to understand their requirements and design innovative orchestration solutions.\nMentor junior developers and drive modern software engineering practices like leveraging data/telemetry to make decisions, well-defined interfaces across components, design reviews, coding standards, code reviews, and comprehensive coverage from unit test, integration test and active production monitoring.\nDevelop benchmark metrics and automation to drive and track performance and reliability across customer workload and lower infrastructure stack. ­\nQualifications & Skills\nBS (or equivalent experience) in Computer Science, Engineering, or related field.\n5+ years of experience in software development with programming languages including, but not limited to, C, C++, C#, Java, Go, Rust.\n3 years of experience designing and developing large-scale infrastructure, distributed systems, and services.\n1 year of experience providing technical leadership and clarity to cross-functional teams and projects while collaborating across stake holders.\nSystematic problem-solving approach, strong communication skills, a sense of ownership, and drive.\nAbility to adapt to a fast-paced, dynamic environment and manage multiple tasks and priorities effectively.\nPreferred Qualifications\nExperience in managing cloud infrastructure with hundreds of thousands of servers.\nExperience in containerization technologies such as Docker and Kubernetes.\nExperience in scheduling high-performance workloads on Kubernetes or Slurm.\nCareer Level - IC3",
+        "job_url": "https://careers.oracle.com/en/sites/jobsearch/job/336143",
+        "requisition_id": "336143",
+        "posted_at": "2026-09-22T07:02:15+00:00",
+        "locations": [
+          "India"
+        ],
+        "department": null,
+        "work_site": null,
+        "work_location": null,
+        "employment_type": null,
+        "role_type": null,
+        "profession": "PRODEV-SWENG",
+        "discipline": null,
+        "travel": null,
+        "insight_skills": null,
+        "insight_titles": null,
+        "fetched_at": "2026-09-22T07:18:25+00:00"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "schema_version": "1.0",
+    "company": "jpmorgan",
+    "status": "complete",
+    "jobs": [
+      {
+        "id": 2,
+        "company": "jpmorgan",
+        "job_id": "210782649",
+        "title": "Software Engineer III",
+        "description": "We have an exciting and rewarding opportunity for you to take your software engineering career to the next level.\nAs a Software Engineer III at JPMorganChase within the Consumer and Community Banking line of business, you serve as a seasoned member of an agile team to design and deliver trusted market-leading technology products in a secure, stable, and scalable way.\nFull Stack developer with Java, React with AI skills preferred.\nJob responsibilities\nExecutes software solutions, design, development, and technical troubleshooting with ability to think beyond routine or conventional approaches to build solutions or breakdown technical problems\nCreates secure and high-quality production code and maintains algorithms that run synchronously with appropriate systems\nLeverages enterprise-authorized AI coding assist tools within the work environment to improve code quality, delivery speed, and productivity across complex deliverables (e.g., code generation/refactoring, unit test creation, documentation), while validating outputs through peer review, automated testing, and secure coding standards; contributes learnings and reusable patterns to improve broader team effectiveness.\nApplies knowledge of tools within the Software Development Life Cycle toolchain, including enterprise-authorized AI-assisted development and automation capabilities, to improve the value realized by automation.\nProduces architecture and design artifacts for complex applications while being accountable for ensuring design constraints are met by software code development\nGathers, analyzes, synthesizes, and develops visualizations and reporting from large, diverse data sets in service of continuous improvement of software applications and systems\nProactively identifies hidden problems and patterns in data and uses these insights to drive improvements to coding hygiene and system architecture\nRequired qualifications, capabilities, and skills\nFormal training or certification on software engineering concepts and 3+ years applied experience .\nExperience in developing, deploying and administering Java applications using JAVA, Spring Boot, React\nWorking knowledge in any one of the Public Cloud Environments - Amazon Web Services (AWS S3, Lamda, EC2, ECS, RDS, etc.), Microsoft Azure, or Google Cloud Platform.\nHands-on practical experience in system design, application development, testing, and operational stability\nExperience in developing, debugging, and maintaining code in a large corporate environment with one or more modern programming languages and database querying languages\nHands-on experience using enterprise-authorized AI-assisted software development tools within the work environment (e.g., for coding, test creation, troubleshooting, or documentation) with demonstrated ability to critically evaluate, validate, and refine AI-generated outputs for correctness, performance, and security.\nUnderstanding of responsible AI use in engineering workflows, including data sensitivity considerations, secure handling of inputs/outputs, and adherence to resiliency and security expectations; ability to guide peers on safe and effective usage within team practices.\nOverall knowledge of the Software Development Life Cycle\nSolid understanding of agile methodologies such as CI/CD, Application Resiliency, and Security\nPreferred qualifications, capabilities, and skills\nFamiliarity with modern front-end technologies\nExposure to cloud technologies",
+        "job_url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210782649",
+        "requisition_id": "210782649",
+        "posted_at": "2026-09-22T06:17:01+00:00",
+        "locations": [
+          "Mumbai, Maharashtra, India"
+        ],
+        "department": null,
+        "work_site": null,
+        "work_location": null,
+        "employment_type": "Full time",
+        "role_type": null,
+        "profession": "Technology",
+        "discipline": null,
+        "travel": null,
+        "insight_skills": null,
+        "insight_titles": null,
+        "fetched_at": "2026-09-22T07:18:25+00:00"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "schema_version": "1.0",
+    "company": "amex",
+    "status": "complete",
+    "jobs": [
+      {
+        "id": 3,
+        "company": "amex",
+        "job_id": "26013075",
+        "title": "Site Reliability Engineer III",
+        "description": "Site Reliability Engineer III advances efforts to enhance system resilience, scalability, and performance through feature development, automation, architectural design, chaos engineering, and disaster recovery planning, while promoting best practices for continuous improvement and reliability.\nManages the collaboration with Software Engineering teams to design, develop, and implement features that enhance system resilience, scalability, and performance, proactively identifying and resolving system bottlenecks and failure points\nDevelops and refines sophisticated automation tools and frameworks, including advanced infrastructure as code (IaC) practices, to streamline operational workflows, deployment processes, and infrastructure management, ensuring high system efficiency\nEngages in architectural design discussions, ensuring that advanced reliability, scalability, and performance considerations are integrated into strategic decision-making processes\nDesigns and executes comprehensive chaos engineering experiments and advanced resiliency testing, analyzing results to implement robust improvements that enhance system robustness and recovery capabilities\nDevelops, optimizes, and maintains comprehensive disaster recovery plans and business continuity strategies, ensuring systems can recover quickly and effectively from complex and unexpected disruptions\nAdvocates for observability practices by promoting and implementing best practices such as error budgeting, service-level objectives (SLOs), and service-level indicators (SLIs), contributing to a culture of continuous improvement and reliability\nCollaborates and co-creates effectively with teams in product and the business to align technology initiatives with business objectives\nEducation Qualifications:\nBachelor’s degree in Computer Science, Information Technology, Engineering, and/or comparable experience; advance degree preferred\nKnowledge of modern observability stack – Splunk, Elastic Search, Prometheus, Grafana\nKnowledge of containerization technologies (e.g., Kubernetes, Docker) and microservices architecture\nKnowledge of observability tools and methodologies, including experience with logging, monitoring, tracing, and performance analysis platforms\nKnowledge of cloud-based Site Reliability Engineering (SRE) practices and experience with public cloud platforms such as AWS, Azure, or Google Cloud\nWork Experience:\nExperience in software development, or technology operations, with a focus on Site Reliability Engineering\nExperience in Linux/Unix systems, object-oriented programming languages (e.g., Java), scripting languages (e.g., Python, Bash), and cloud platforms (e.g., AWS, Azure, GCP)\nLicenses and Certifications:\nAdvanced certification in Site Reliability Engineering (SRE) or related is a plus",
+        "job_url": "https://careers.americanexpress.com/en/sites/CX_1/job/26013075",
+        "requisition_id": "26013075",
+        "posted_at": "2026-09-22T06:40:35+00:00",
+        "locations": [
+          "Bengaluru, KA, India"
+        ],
+        "department": null,
+        "work_site": null,
+        "work_location": "hybrid",
+        "employment_type": "Full time",
+        "role_type": null,
+        "profession": "Engineering & Architecture",
+        "discipline": null,
+        "travel": null,
+        "insight_skills": null,
+        "insight_titles": null,
+        "fetched_at": "2026-09-22T07:18:25+00:00"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "schema_version": "1.0",
+    "company": "amazon",
+    "status": "complete",
+    "jobs": [
+      {
+        "id": 4,
+        "company": "amazon",
+        "job_id": "10554622",
+        "title": "Sr. Software Dev Engineer, Amazon Freight ",
+        "description": "Amazon Freight is building an innovative transportation network with the vision of redefining shipping for its customers. As our Less-Than-Truckload (LTL) and Truckload (TL) business continues to grow, booking and execution efficiency is a critical capability that enables us to deliver competitive service offering while optimizing network utilization, carrier performance, and long-term profitability.\nYou will be working on a range of challenging tech opportunities that includes (1) building a new quotation architecture (2) Building shipper identities and profile (3) Improving shipper communication architecture (4) core network challenges like network design and demand mismatch (5) Scheduling reliability and service quality (6) A new operator tooling application.\nThis position requires strong business judgment, exceptional analytical and problem-solving skills. The ideal candidate combines strategic thinking with operational excellence, is comfortable making data-driven decisions in ambiguous environments, and has experience translating complex transportation economics into scalable network execution strategies. If you are passionate about solving complex transportation problems, influencing cross-functional partners, and building innovative supply chain capabilities that create value for customers while driving sustainable business growth, we'd love to speak with you.\nBasic qualifications\n- 5+ years of non-internship professional software development experience\n- 5+ years of programming with at least one software programming language experience\n- 5+ years of leading design or architecture (design patterns, reliability and scaling) of new and existing systems experience\n- Experience as a mentor, tech lead or leading an engineering team\n- Bachelor's degree in computer science or equivalent\nPreferred qualifications\n- 5+ years of full software development life cycle, including coding standards, code reviews, source control management, build processes, testing, and operations experience\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.",
+        "job_url": "https://www.amazon.jobs/en/jobs/10554622/sr-software-dev-engineer-amazon-freight",
+        "requisition_id": "10554622",
+        "posted_at": null,
+        "locations": [
+          "IN, TS, Hyderabad"
+        ],
+        "department": null,
+        "work_site": null,
+        "work_location": "onsite",
+        "employment_type": "full-time",
+        "role_type": null,
+        "profession": "Software Development",
+        "discipline": "Software Development",
+        "travel": null,
+        "insight_skills": null,
+        "insight_titles": null,
+        "fetched_at": "2026-09-22T07:18:25+00:00"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "schema_version": "1.0",
+    "company": "goldman_sachs",
+    "status": "complete",
+    "jobs": [
+      {
+        "id": 5,
+        "company": "goldman_sachs",
+        "job_id": "182439",
+        "title": "Engineering-L2-Bengaluru-Associate-Software Engineering",
+        "description": "The agile AI Innovation Acceleration team will operate with the speed and spirit of a startup, focused on rapidly prototyping and building cutting-edge AI use cases that directly address the critical needs of our businesses. The primary goal of this team is to demonstrate the transformative potential of AI within the firm, rapidly deliver impactful solutions, and then seamlessly transfer the code, knowledge, and ownership to the respective business and engineering teams. This hands-on engineering role is pivotal in shaping the future of AI adoption at Goldman Sachs and fostering a culture of innovation and accelerated development.\nAs an AI Innovation Acceleration Specialist, you will be instrumental in identifying, developing, and deploying end-to-end AI/Machine Learning solutions that drive tangible business value; you will work in a fast-paced environment, leveraging your expertise to translate complex business challenges and customer needs into actionable AI architectures and technical specifications, and then implement and deliver these systems.\nKey Responsibilities\nRapid Prototyping & End-to-End Development: Lead the end-to-end development of AI/ML models and applications, from ideation and data exploration to rapid prototyping and initial deployment.\nBusiness Partnership & Solution Architecture: Collaborate closely with business and engineering teams to deeply understand their challenges and customer needs, identify high-impact AI use cases, and translate business requirements into robust technical specifications and solution architectures.\nSolution Implementation & Delivery: Architect, implement, and deliver scalable, robust, and maintainable AI solutions based on defined technical specifications and architectures, ensuring seamless integration with existing systems and workflows within the Goldman Sachs ecosystem.\nKnowledge Transfer & Enablement: Facilitate effective knowledge transfer through comprehensive documentation, training sessions, mentorship, and pair-programming, empowering receiving teams to take ownership and continue the development of AI solutions.\nTechnology & Innovation Leadership: Stay abreast of the latest advancements in AI, machine learning, and relevant technologies, continuously evaluating and recommending new tools, techniques, and best practices to drive innovation.\nQualifications\nBachelor's or Master's degree in Computer Science, Data Science, or a related quantitative field.\n5+ years of hands-on experience in AI/ML development, with a proven track record of delivering end-to-end AI solutions in a professional setting.\nDemonstrated experience building and deploying end-to-end AI applications, particularly those leveraging LLMs and related frameworks.This includes experience with prompt engineering, fine-tuning, Retrieval Augmented Generation (RAG), and agentic frameworks.\nStrong proficiency in programming languages such as Python, along with relevant AI/ML frameworks (e.g., TensorFlow, PyTorch).\nProven ability to translate complex business requirements and customer needs into well-defined technical architectures and specifications, and to subsequently implement and deliver robust systems based on these designs.\nExperience with cloud platforms (e.g., AWS, Azure, GCP) and MLOps practices for model deployment and management.\nExcellent communication capabilities, with the ability to articulate complex technical concepts to both technical and non-technical stakeholders across all levels of the organization.\nStrong collaboration and interpersonal skills, with a passion for mentoring and enabling others.\nProven ability to lead or significantly contribute to cross-functional projects.\nABOUT GOLDMAN SACHS\nThe Goldman Sachs Group, Inc. is a leading global investment banking, securities and investment management firm that provides a wide range of financial services to a substantial and diversified client base that includes corporations, financial institutions, governments and individuals. Founded in 1869, the firm is headquartered in New York and maintains offices in all major financial centers around the world.",
+        "job_url": "https://higher.gs.com/roles/182439",
+        "requisition_id": "182439",
+        "posted_at": null,
+        "locations": [
+          "Bengaluru, Karnataka, India"
+        ],
+        "department": "Engineering Division",
+        "work_site": null,
+        "work_location": null,
+        "employment_type": null,
+        "role_type": null,
+        "profession": "Software Engineering",
+        "discipline": null,
+        "travel": null,
+        "insight_skills": null,
+        "insight_titles": null,
+        "fetched_at": "2026-09-22T07:18:25+00:00"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "schema_version": "1.0",
+    "company": "walmart",
+    "status": "complete",
+    "jobs": [
+      {
+        "id": 6,
+        "company": "walmart",
+        "job_id": "R-2574189",
+        "title": "Senior, Software Engineer",
+        "description": "Position Summary...\nWhat you'll do...\nRole Summary:\nIt’s exciting time to join our Walmart journey. We are seeking a Senior Software Engineer for a key position on Walmart’s continued initiative for Last Mile Delivery. Last Mile Delivery is the platform that powers Walmart’s Grocery and Same Day Delivery propositions. Last Mile Delivery is expected to grow multiple times over in the next few years. In this role, you will develop highly scalable services to process millions of requests per day and solve complex software engineering problems by leveraging state-of-the-art technology. You will drive projects of high visibility across the organization while leading the work of other small groups of six to ten engineers across geographies.\n**Immigration Sponsorship support will NOT be available for this\nposition*\nWhat you’ll bring…\nBS/MS in Computer Science, Engineering, or equivalent, with 4 or more years in software engineering, Java/J2EE design and architecture\nExtensive understanding of microservice architecture and design, performance tuning and best practices around multithreading\nExpert level knowledge and understanding of Java, Spring, and experience working with Spring Boot, large scale distributed systems and event-driven architecture.\nExperience with advanced SQL queries\nKnowledge of public cloud services, and real-time data processing pipeline.\nExperience with Agile iterative CI/CD development environment.\nAbility to document requirements, architectural designs, and analysis findings in both business and technical terminology.\nWell versed with Agile methodology\nWhat you’ll do…\nLeads the work of other small groups of four to six engineers, including offshore associates, for assigned Engineering projects by proving pertinent documents, direction, and examples; identifying short-term and long-term solutions and timeline; reviewing and providing feedback for proposed solutions; and performing design and code reviews of changes.\nTroubleshoots business and production issues by reviewing and analyzing information (for example, issue, impact, criticality, possible root cause); engaging support teams to assist in the resolution of issues; formulating an action plan; directing actions as designated in the plan; interpreting the results to determine further action; performs root cause analysis to prevent future occurrence of issues; and completing online documentation.\nLeads and participates in medium- to large-scale, complex, cross-functional projects by reviewing project requirements; translating requirements into technical solutions; gathering requested information (for example, design documents, product requirements, wire frames); writing and developing code; conducting unit testing; communicating status and issues to team members and stakeholders; collaborating with project team and cross functional teams; troubleshooting open issues and bug-fixes; enhancing design to prevent re-occurrences of defects; ensuring on-time delivery and hand-offs; interacting with project manager to provide input on project plan; and providing leadership to the project team.\nAt Walmart, we offer competitive pay as well as performance-based bonus awards and other great benefits for a happier mind, body, and wallet. Health benefits include medical, vision and dental coverage. Financial benefits include 401(k), stock purchase and company-paid life insurance. Paid time off benefits include PTO (including sick leave), parental leave, family care leave, bereavement, jury duty, and voting. Other benefits include short-term and long-term disability, company discounts, Military Leave Pay, adoption and surrogacy expense reimbursement, and more.\nYou will also receive PTO and/or PPTO that can be used for vacation, sick leave, holidays, or other purposes. The amount you receive depends on your job classification and length of employment. It will meet or exceed the requirements of paid sick leave laws, where applicable.\nFor information about PTO, see https://one.walmart.com/notices.\nLive Better U is a Walmart-paid education benefit program for full-time and part-time associates in Walmart and Sam's Club facilities. Programs range from high school completion to bachelor's degrees, including English Language Learning and short-form certificates. Tuition, books, and fees are completely paid for by Walmart.\nEligibility requirements apply to some benefits and may depend on your job classification and length of employment. Benefits are subject to change and may be subject to a specific plan or program terms.\nFor information about benefits and eligibility, see One.Walmart.\nThe annual salary range for this position is $117,000.00 - $234,000.00\nAdditional compensation includes annual or quarterly performance bonuses.\nAdditional compensation for certain positions may also include :\n- Stock\nㅤ\nㅤ\nㅤ\nㅤ\n‎\nMinimum Qualifications...\nOutlined below are the required minimum qualifications for this position. If none are listed, there are no minimum qualifications.\nOption 1: Bachelor's degree in computer science, computer engineering, computer information systems, software engineering, or related area and 3 years’ experience in software engineering or related area.\nOption 2: 5 years’ experience in software engineering or related area.\nPreferred Qualifications...\nOutlined below are the optional preferred qualifications for this position. If none are listed, there are no preferred qualifications.\nMaster’s degree in Computer Science, Computer Engineering, Computer Information Systems, Software Engineering, or related area and 1 year's experience in software engineering or related area., We value candidates with a background in creating inclusive digital experiences, demonstrating knowledge in implementing Web Content Accessibility Guidelines (WCAG) 2.2 AA standards, assistive technologies, and integrating digital accessibility seamlessly. The ideal candidate would have knowledge of accessibility best practices and join us as we continue to create accessible products and services following Walmart’s accessibility standards and guidelines for supporting an inclusive culture.\nPrimary Location...\n1395 Crossman Ave, Sunnyvale, CA 94089-1114, United States of America\nWalmart and its subsidiaries are committed to maintaining a drug-free workplace and has a no tolerance policy regarding the use of illegal drugs and alcohol on the job. This policy applies to all employees and aims to create a safe and productive work environment.",
+        "job_url": "https://careers.walmart.com/us/en/jobs/R-2574189",
+        "requisition_id": "R-2574189",
+        "posted_at": "2026-09-11T00:00:00.000+00:00",
+        "locations": [
+          "SUNNYVALE, CA, United States"
+        ],
+        "department": null,
+        "work_site": null,
+        "work_location": null,
+        "employment_type": "Full time",
+        "role_type": null,
+        "profession": null,
+        "discipline": null,
+        "travel": null,
+        "insight_skills": null,
+        "insight_titles": null,
+        "fetched_at": "2026-09-22T07:18:25+00:00"
+      }
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,225 @@
+{
+  "verified_on": "2026-09-22",
+  "companies": {
+    "visa": {
+      "careers_url": "https://visa.wd5.myworkdayjobs.com/Visa",
+      "search": {
+        "method": "POST",
+        "url": "https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/jobs",
+        "json": {
+          "searchText": "software",
+          "appliedFacets": {},
+          "limit": 2,
+          "offset": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/job/IN---Bengaluru-India/Staff-Software-Engineer_REF087726W"
+      },
+      "notes": "Search returns externalPath. Resolve location facets recursively; never use internal detail id as requisition identity."
+    },
+    "adobe": {
+      "careers_url": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+      "search": {
+        "method": "POST",
+        "url": "https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs",
+        "json": {
+          "searchText": "software",
+          "appliedFacets": {},
+          "limit": 2,
+          "offset": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/job/San-Jose/Sr-Software-Engineer_R165261"
+      },
+      "notes": "Search returns externalPath. Resolve location facets recursively; never use internal detail id as requisition identity."
+    },
+    "atlassian": {
+      "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
+      "search": {
+        "method": "GET",
+        "url": "https://www.atlassian.com/endpoint/careers/listings"
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://www.atlassian.com/endpoint/careers/listings"
+      },
+      "notes": "Same complete feed supplies both listing and full details. Select record by id; no server pagination."
+    },
+    "uber": {
+      "careers_url": "https://jobs.uber.com/en/",
+      "search": {
+        "method": "GET",
+        "url": "https://iaziqy.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+        "params": {
+          "onlyData": "true",
+          "expand": "requisitionList",
+          "finder": "findReqs;siteNumber=UberCareers,keyword=software,location=India,limit=2,offset=0,sortBy=POSTING_DATES_DESC"
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://iaziqy.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails",
+        "params": {
+          "onlyData": "true",
+          "expand": "all",
+          "finder": "ById;Id=302589,siteNumber=UberCareers"
+        }
+      }
+    },
+    "servicenow": {
+      "careers_url": "https://careers.servicenow.com/jobs",
+      "search": {
+        "method": "GET",
+        "url": "https://api.smartrecruiters.com/v1/companies/ServiceNow/postings",
+        "params": {
+          "q": "software",
+          "country": "in",
+          "limit": 2,
+          "offset": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://api.smartrecruiters.com/v1/companies/ServiceNow/postings/744000150950989"
+      }
+    },
+    "meta": {
+      "careers_url": "https://www.metacareers.com/jobsearch/",
+      "search": {
+        "method": "GET",
+        "url": "https://www.metacareers.com/jobsearch/sitemap.xml"
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://www.metacareers.com/profile/job_details/2486789151677735/"
+      },
+      "notes": "GraphQL discovery requests returned error pages. Production uses public sitemap plus JobPosting JSON-LD; bound scans and filter locally."
+    },
+    "wells_fargo": {
+      "careers_url": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs",
+      "search": {
+        "method": "POST",
+        "url": "https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/jobs",
+        "json": {
+          "searchText": "software",
+          "appliedFacets": {},
+          "limit": 2,
+          "offset": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/job/Hyderabad-India/Software-Engineer_R-570569"
+      },
+      "notes": "Search returns externalPath. Resolve location facets recursively; never use internal detail id as requisition identity."
+    },
+    "rippling": {
+      "careers_url": "https://www.rippling.com/careers/open-roles",
+      "bootstrap": {
+        "method": "GET",
+        "url": "https://www.rippling.com/careers/open-roles"
+      },
+      "search": {
+        "method": "POST",
+        "url": "https://6fnax3tbef-dsn.algolia.net/1/indexes/careers_en-US_production/query",
+        "json": {
+          "query": "software",
+          "hitsPerPage": 2,
+          "page": 0
+        },
+        "requires_runtime_public_search_configuration": true
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://ats.rippling.com/rippling/jobs/a91be8b6-be18-4fad-9738-5b5f40bd14f4"
+      },
+      "notes": "Discover index in __NEXT_DATA__ and public search-only configuration in the same-origin _app script. Never persist the key. Details come from ATS __NEXT_DATA__. jobId is stable; objectID includes location."
+    },
+    "mastercard": {
+      "careers_url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+      "search": {
+        "method": "POST",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
+        "json": {
+          "searchText": "software",
+          "appliedFacets": {},
+          "limit": 2,
+          "offset": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/job/Jakarta-Indonesia-6th-Floor/Senior-Specialist--Technical-Architect--East-SEA_R-290469"
+      },
+      "notes": "Search returns externalPath. Resolve location facets recursively; never use internal detail id as requisition identity."
+    },
+    "netflix": {
+      "careers_url": "https://explore.jobs.netflix.net/careers",
+      "search": {
+        "method": "GET",
+        "url": "https://explore.jobs.netflix.net/api/apply/v2/jobs",
+        "params": {
+          "domain": "netflix.com",
+          "query": "software",
+          "location": "India",
+          "num": 2,
+          "start": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://explore.jobs.netflix.net/api/apply/v2/jobs/790317836990",
+        "params": {
+          "domain": "netflix.com"
+        }
+      },
+      "notes": "The pcsx endpoint is not enabled. Use apply/v2; t_create/t_update are not treated as verified posting timestamps."
+    },
+    "ebay": {
+      "careers_url": "https://ebay.wd5.myworkdayjobs.com/apply",
+      "search": {
+        "method": "POST",
+        "url": "https://ebay.wd5.myworkdayjobs.com/wday/cxs/ebay/apply/jobs",
+        "json": {
+          "searchText": "software",
+          "appliedFacets": {},
+          "limit": 2,
+          "offset": 0
+        }
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://ebay.wd5.myworkdayjobs.com/wday/cxs/ebay/apply/job/Dublin/Software-Engineer---Infrastructure_R0072676"
+      },
+      "notes": "Search returns externalPath. Resolve location facets recursively; never use internal detail id as requisition identity."
+    },
+    "stripe": {
+      "careers_url": "https://stripe.com/careers/search",
+      "search": {
+        "method": "GET",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs"
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7618977"
+      },
+      "notes": "Complete board feed; title/location filtering is local. Detail first_published is the posting timestamp."
+    },
+    "airbnb": {
+      "careers_url": "https://careers.airbnb.com/positions/",
+      "search": {
+        "method": "GET",
+        "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs"
+      },
+      "details": {
+        "method": "GET",
+        "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs/8154477"
+      },
+      "notes": "Complete board feed; title/location filtering is local. Detail first_published is the posting timestamp."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "example-check-id",
+  "company": "microsoft",
+  "parent_id": null,
+  "query": "Software Engineer II",
+  "location": "india",
+  "max_jobs": 25,
+  "include_remote": true,
+  "status": "complete",
+  "started_at": "2026-09-22T06:00:00+00:00",
+  "finished_at": "2026-09-22T06:00:10+00:00",
+  "checked": 2,
+  "saved": 2,
+  "new_job_ids": [
+    "102"
+  ],
+  "saved_job_ids": [
+    "101",
+    "102"
+  ],
+  "new_jobs": [
+    {
+      "company": "microsoft",
+      "job_id": "102"
+    }
+  ],
+  "saved_jobs": [
+    {
+      "company": "microsoft",
+      "job_id": "101"
+    },
+    {
+      "company": "microsoft",
+      "job_id": "102"
+    }
+  ],
+  "errors": [],
+  "retry_at": null,
+  "since_date": "2026-09-21",
+  "matched": 2,
+  "undated": 0,
+  "older": 0,
+  "future": 0,
+  "employer_updated_jobs": [],
+  "scan_limit_reached": false,
+  "trigger": "manual",
+  "companies": [
+    "microsoft"
+  ]
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="local-token" content="{{ token }}">
+  <title>Job Scout · {{ 'Applied jobs' if applied_page else 'Your opportunities' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body data-page="{{ 'applied' if applied_page else 'opportunities' }}" class="{{ 'applied-page' if applied_page else '' }}">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">j.</span>job scout<span class="brand-dot">●</span></a>
+    <div class="workspace-label">PERSONAL WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a id="opportunities-nav" class="nav-item {{ 'active' if not applied_page else '' }}" href="/"><span aria-hidden="true">▦</span> Opportunities</a>
+      <a id="applied-nav" class="nav-item {{ 'active' if applied_page else '' }}" href="/applied"><span aria-hidden="true">✓</span> Applied jobs</a>
+      <a class="nav-item" href="/alerts"><span aria-hidden="true">♧</span> Telegram alerts</a>
+      <a class="nav-item" href="{{ '/#history' if applied_page else '#history' }}"><span aria-hidden="true">◷</span> Check history</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span> Local workspace<p>Your jobs, saved on this device.<br>Ready when you are.</p><span class="version">JOB SCOUT / 01</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Workspace <span class="slash">/</span> <strong>{{ 'Applied jobs' if applied_page else 'Opportunities' }}</strong></span><span class="local-pill"><i></i> Saved locally</span></header>
+    <section class="intro"><div class="eyebrow">{{ 'KEEP TRACK OF YOUR NEXT CHAPTER.' if applied_page else 'A LITTLE CURIOSITY. YOUR NEXT CHAPTER.' }}</div><h1>{{ 'Your applications.' if applied_page else 'Good opportunities.' }}<br><span>{{ 'All in one place.' if applied_page else 'One place to find them.' }}</span></h1><p>{{ 'The roles you’ve marked as applied. Undo a mark to return a job to your opportunities.' if applied_page else 'Check your favorite companies for new roles. Pick up where you left off.' }}</p></section>
+    <section class="search-panel" aria-labelledby="search-heading">
+      <div class="panel-heading"><div><span class="step-label">{{ 'YOUR COLLECTION' if applied_page else '01 / DISCOVER' }}</span><h2 id="search-heading">{{ 'Browse your applications' if applied_page else 'Where do you want to look?' }}</h2></div><span class="source-note" id="provider-note">{{ 'Saved on this device' if applied_page else 'Company careers pages' }}</span></div>
+      <form id="check-form">
+        <div class="form-grid">
+          <label>Company<select id="company" name="company" required aria-label="Company">
+            <option value="all">All companies</option>
+            {% for company in companies %}<option value="{{ company.id }}">{{ company.name }}</option>{% endfor %}
+          </select></label>
+          <label class="query-field" {{ 'hidden' if applied_page else '' }}>Job title or keyword<input id="query" name="query" value="Software Engineer II" placeholder="Any role" maxlength="200"></label>
+          <label {{ 'hidden' if applied_page else '' }}>Location<input id="location" name="location" value="india" placeholder="Anywhere" maxlength="200"></label>
+          <label {{ 'hidden' if applied_page else '' }}><span id="limit-label">Jobs to check</span><select id="max-jobs" name="max_jobs" aria-label="Jobs to check"><option value="10">10 jobs</option><option value="25" selected>25 jobs</option><option value="50">50 jobs</option><option value="100">100 jobs</option><option value="200">200 jobs</option></select></label>
+        </div>
+        <div class="date-filter" {{ 'hidden' if applied_page else '' }}>
+          <label>Posted or updated on or after<input id="since-date" name="since_date" type="date" value="{{ default_since_date }}" max="{{ today_date }}" aria-describedby="cutoff-help"></label>
+          <button id="clear-date" class="secondary" type="button">Clear date filter</button>
+          <p id="cutoff-help">Inclusive · India time (Asia/Kolkata). Employer dates only; undated jobs appear separately.</p>
+        </div>
+        <div class="form-footer" {{ 'hidden' if applied_page else '' }}><label class="checkbox"><input id="include-remote" type="checkbox" checked> Include eligible remote roles</label><button class="primary" id="check-button" type="submit"><span id="check-button-text">Check for new jobs</span><span aria-hidden="true">↗</span></button></div>
+      </form>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    </section>
+    <section class="stats" aria-label="Workspace summary">
+      <div><span class="stat-label">{{ 'Applied jobs' if applied_page else 'Available opportunities' }}</span><strong id="saved-count">—</strong><span class="stat-note">In your selected companies</span></div>
+      <div><span class="stat-label">{{ 'Available opportunities' if applied_page else 'New in latest checks' }} <i class="tiny-dot"></i></span><strong id="new-count">—</strong><span class="stat-note" id="new-note">First discovered on this device</span></div>
+      <div><span class="stat-label">Last checked</span><strong class="time-stat" id="last-check">Not yet</strong><span class="stat-note" id="last-note">Your next opportunity could be waiting</span></div>
+    </section>
+    <section id="opportunities" class="opportunities">
+      <div class="section-heading"><div><span class="step-label">{{ 'APPLICATION TRACKER' if applied_page else '02 / EXPLORE' }}</span><h2>{{ 'Applied jobs' if applied_page else 'Your opportunities' }} <span class="heading-count" id="heading-count">0</span></h2></div><label class="filter-label"><span class="sr-only">Filter saved jobs</span><input id="filter" type="search" placeholder="Search saved jobs…" aria-label="Filter saved jobs"></label></div>
+      <div class="list-controls"><div class="tabs" role="tablist" aria-label="Saved job views" {{ 'hidden' if applied_page else '' }}><button class="tab selected" data-view="all" role="tab" aria-selected="true">Matching opportunities</button><button class="tab" data-view="new" role="tab" aria-selected="false">New in latest checks <span id="new-tab-count">0</span></button><button class="tab" data-view="checked" role="tab" aria-selected="false">Latest checks</button><button class="tab" data-view="undated" id="undated-tab" role="tab" aria-selected="false">Employer date unavailable <span id="undated-tab-count">0</span></button></div><label class="sort-control">Sort jobs<select id="sort" aria-label="Sort jobs"><option value="employer_activity_desc">Employer activity · newest first</option><option value="employer_updated_desc">Employer update · newest first</option><option value="employer_updated_asc">Employer update · oldest first</option><option value="posted_desc">Posted · newest first</option><option value="posted_asc">Posted · oldest first</option><option value="updated_desc">Updated here · newest first</option><option value="updated_asc">Updated here · oldest first</option><option value="new_first">New jobs first</option>{% if applied_page %}<option value="applied_desc" selected>Applied · most recent</option>{% endif %}</select></label></div>
+      <p class="date-hint">Posted and updated by employer determine recency. Updated here is a local observation and never makes a job recent. Dates are shown in India time; date-only source values retain their calendar date.</p>
+      <p id="date-summary" class="date-hint" role="status" {{ 'hidden' if applied_page else '' }}></p>
+      <div id="job-list" class="job-list" role="tabpanel" aria-label="Saved opportunities"><div class="empty-state"><span class="empty-icon">◎</span><h3>Loading your workspace…</h3></div></div>
+      <div class="list-footer"><span id="list-count"></span><span>{{ 'Applied marks are saved locally. Undo applied returns the job to Opportunities.' if applied_page else '“New” comes from each company’s latest check. Applied jobs are hidden. The limit applies per company.' }}</span></div>
+    </section>
+    <section id="history" class="history" {{ 'hidden' if applied_page else '' }}><div class="section-heading"><div><span class="step-label">YOUR ACTIVITY</span><h2>Recent checks</h2></div><span class="source-note">Last 20 checks for your selection</span></div><div id="history-list"></div></section>
+    <footer class="page-footer"><span>Small steps. New possibilities.</span><span>Job Scout · Your local job workspace</span></footer>
+  </main>
+  <dialog id="job-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top"><span class="eyebrow">OPPORTUNITY DETAILS</span><button id="close-detail" class="icon-button" aria-label="Close job details">✕</button></div>
+    <h2 id="detail-title">Job details</h2><p id="detail-subtitle" class="detail-subtitle"></p>
+    <dl id="detail-facts" class="detail-facts"></dl>
+    <div class="detail-actions"><a id="apply-link" class="primary apply-link" target="_blank" rel="noopener noreferrer">View on company site ↗</a><button id="mark-applied" class="secondary" type="button">Mark as applied</button></div>
+    <h3 class="description-heading">About this role</h3><div id="detail-description" class="description"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "checked_on": "2026-09-22",
+  "scope": "Small read-only public search/detail probes; no full inventory crawl. Counts are observed snapshots.",
+  "results": {
+    "oracle": {
+      "search_http_status": 200,
+      "detail_http_status": 200,
+      "query": "software",
+      "location": "India",
+      "reported_total": 7,
+      "first_page_ids": [
+        "336143",
+        "345520"
+      ],
+      "second_page_ids": [
+        "344697",
+        "344694"
+      ],
+      "detail_id": "336143"
+    },
+    "jpmorgan": {
+      "search_http_status": 200,
+      "detail_http_status": 200,
+      "query": "software",
+      "location": "India",
+      "reported_total": 110,
+      "first_page_ids": [
+        "210782649",
+        "210788024"
+      ],
+      "second_page_ids": [
+        "210790265",
+        "210767444"
+      ],
+      "detail_id": "210782649"
+    },
+    "amex": {
+      "search_http_status": 200,
+      "detail_http_status": 200,
+      "query": "software",
+      "location": "India",
+      "reported_total": 14,
+      "first_page_ids": [
+        "26013075",
+        "26013751"
+      ],
+      "second_page_ids": [
+        "26013239",
+        "26012477"
+      ],
+      "detail_id": "26013075"
+    },
+    "amazon": {
+      "search_http_status": 200,
+      "detail_http_status": 200,
+      "query": "software engineer",
+      "location": "India",
+      "reported_total": 285,
+      "first_page_ids": [
+        "10554622",
+        "10554342"
+      ],
+      "second_page_ids": [
+        "10553836",
+        "10553840"
+      ],
+      "detail_id": "10554622",
+      "server_echo_confirmed_query_and_country": true
+    },
+    "goldman_sachs": {
+      "search_http_status": 200,
+      "detail_http_status": 200,
+      "query": "software",
+      "location": "India",
+      "reported_total": 73,
+      "first_page_ids": [
+        "182439",
+        "180912"
+      ],
+      "global_page2_ids": [
+        "185037",
+        "180912"
+      ],
+      "pagination_note": "Page 0 and 1 were exercised globally; India search was checked separately.",
+      "detail_id": "182439"
+    },
+    "walmart": {
+      "search_http_status": 200,
+      "detail_http_status": 200,
+      "query": "software engineer jobs",
+      "location": "unfiltered; observed US results",
+      "reported_total": 1698,
+      "first_page_ids": [
+        "R-2574189",
+        "R-2648415",
+        "R-2404834",
+        "R-2560371",
+        "R-2399819",
+        "R-2399820",
+        "R-2431364",
+        "R-2580206",
+        "R-2558314",
+        "R-2560440"
+      ],
+      "second_page_ids": [
+        "R-2399818",
+        "R-2399819",
+        "R-2591141",
+        "R-2608414",
+        "R-2460817",
+        "R-2640522",
+        "R-2589408",
+        "R-2522947",
+        "R-2373151",
+        "R-2580206"
+      ],
+      "second_page_number": 1,
+      "overlap_ids": [
+        "R-2399819",
+        "R-2580206"
+      ],
+      "detail_id": "R-2574189",
+      "india_query_reported_total": 0,
+      "india_coverage_verified": false,
+      "detail_active": false,
+      "detail_requisition_status": {
+        "id": "OPEN",
+        "value": "Open"
+      }
+    }
+  },
+  "curl_replay": {
+    "execution": "Outside the restricted sandbox, using Windows system curl with TLS verification enabled.",
+    "oracle": "search verified",
+    "amazon": "detail verified",
+    "jpmorgan": "detail verified",
+    "goldman_sachs": "detail verified",
+    "amex": "detail verified",
+    "walmart": "detail verified"
+  }
+}

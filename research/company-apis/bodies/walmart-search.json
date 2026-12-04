@@ -1,0 +1,31 @@
+{
+  "queryId": "b0467c1f-f578-4261-9280-0ea4614f251c",
+  "variables": {
+    "chatRequest": {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "software engineer jobs"
+            }
+          ]
+        }
+      ],
+      "thread_id": "S-REPLACED-BY-REPLAY",
+      "channel": "job_search",
+      "context": {
+        "job_search_context": {
+          "direct_search": true,
+          "locale": "en_US",
+          "active_tab": "jobs",
+          "job_page": 0,
+          "content_page": 0,
+          "future_roles_page": 0,
+          "management_levels": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.1",
+  "company": "visa",
+  "status": "complete",
+  "jobs": [
+    {
+      "id": 1,
+      "company": "visa",
+      "job_id": "REF-EXAMPLE-101",
+      "title": "Software Engineer",
+      "description": "Overview\nBuild and maintain backend services.\nQualifications\nExperience with Python.",
+      "job_url": "https://visa.wd5.myworkdayjobs.com/Visa/job/India/Software-Engineer_REF-EXAMPLE-101",
+      "requisition_id": "REF-EXAMPLE-101",
+      "posted_at": null,
+      "locations": [
+        "India, Telangana, Hyderabad"
+      ],
+      "department": null,
+      "work_site": null,
+      "work_location": "hybrid",
+      "employment_type": "Full-Time",
+      "role_type": null,
+      "profession": null,
+      "discipline": null,
+      "travel": null,
+      "insight_skills": null,
+      "insight_titles": null,
+      "fetched_at": "2026-09-22T06:00:00+00:00",
+      "posted_on": "2026-09-22",
+      "employer_updated_at": null,
+      "employer_updated_on": null
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "undated_jobs": [],
+  "counts": {
+    "checked": 1,
+    "saved": 1,
+    "matched": 1,
+    "undated": 0,
+    "older": 0,
+    "future": 0
+  },
+  "scan_progress": null,
+  "scan_limit_reached": true
+}

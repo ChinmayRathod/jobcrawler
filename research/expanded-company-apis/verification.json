@@ -1,0 +1,249 @@
+{
+  "verified_on": "2026-09-22",
+  "storage": "in-memory SQLite; no user database modified",
+  "results": [
+    {
+      "company": "visa",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "REF087726W",
+      "requisition_id": "REF087726W",
+      "title": "Staff Software Engineer",
+      "locations": [
+        "IN - Bengaluru, India"
+      ],
+      "posted_at": null,
+      "job_url": "https://visa.wd5.myworkdayjobs.com/Visa/job/IN---Bengaluru-India/Staff-Software-Engineer_REF087726W",
+      "description_characters": 5829,
+      "errors": []
+    },
+    {
+      "company": "adobe",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "R170776",
+      "requisition_id": "R170776",
+      "title": "Software Development Engineer",
+      "locations": [
+        "Noida, India"
+      ],
+      "posted_at": null,
+      "job_url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Noida/Software-Development-Engineer_R170776",
+      "description_characters": 6412,
+      "errors": []
+    },
+    {
+      "company": "atlassian",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "26577",
+      "requisition_id": "26577",
+      "title": "Senior Principal Software Engineer, Jira Data Management",
+      "locations": [
+        "Bengaluru - India -   Bengaluru,  560071 India",
+        "Remote - Remote"
+      ],
+      "posted_at": null,
+      "job_url": "https://careers-apac-atlassian.icims.com/jobs/26577/senior-principal-software-engineer%2c-jira-data-management/job",
+      "description_characters": 6862,
+      "errors": []
+    },
+    {
+      "company": "uber",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "302589",
+      "requisition_id": "302589",
+      "title": "Staff Scientist, Tech",
+      "locations": [
+        "Bengaluru, Karnataka, India"
+      ],
+      "posted_at": "2026-09-16T15:27:06+00:00",
+      "job_url": "https://iaziqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UberCareers/job/302589",
+      "description_characters": 3170,
+      "errors": []
+    },
+    {
+      "company": "servicenow",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "744000150950989",
+      "requisition_id": "JB0075464",
+      "title": "Principal Software Engineer",
+      "locations": [
+        "Hyderabad, , India"
+      ],
+      "posted_at": "2026-09-22T07:27:43+00:00",
+      "job_url": "https://jobs.smartrecruiters.com/ServiceNow/744000150950989-principal-software-engineer",
+      "description_characters": 6278,
+      "errors": []
+    },
+    {
+      "company": "meta",
+      "status": "complete",
+      "query": "software",
+      "location": "",
+      "max_jobs": 1,
+      "job_id": "2486789151677735",
+      "requisition_id": "2486789151677735",
+      "title": "Software Engineer, Infrastructure",
+      "locations": [
+        "Sunnyvale, CA, United States",
+        "Los Angeles, CA, United States",
+        "Bellevue, WA, United States",
+        "Austin, TX, United States",
+        "Menlo Park, CA, United States",
+        "Seattle, WA, United States",
+        "Burlingame, CA, United States",
+        "Washington, DC, United States",
+        "Boston, MA, United States",
+        "New York, NY, United States",
+        "San Francisco, CA, United States",
+        "Remote, US, United States"
+      ],
+      "posted_at": "2025-06-10T20:24:53+00:00",
+      "job_url": "https://www.metacareers.com/profile/job_details/2486789151677735/",
+      "description_characters": 2763,
+      "errors": []
+    },
+    {
+      "company": "wells_fargo",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "R-570569",
+      "requisition_id": "R-570569",
+      "title": "Software Engineer",
+      "locations": [
+        "Hyderabad, India"
+      ],
+      "posted_at": null,
+      "job_url": "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/Hyderabad-India/Software-Engineer_R-570569",
+      "description_characters": 5199,
+      "errors": []
+    },
+    {
+      "company": "rippling",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "a91be8b6-be18-4fad-9738-5b5f40bd14f4",
+      "requisition_id": null,
+      "title": "Software Engineer II (AI Governance)",
+      "locations": [
+        "Bangalore, India"
+      ],
+      "posted_at": null,
+      "job_url": "https://ats.rippling.com/rippling/jobs/a91be8b6-be18-4fad-9738-5b5f40bd14f4",
+      "description_characters": 5164,
+      "errors": []
+    },
+    {
+      "company": "mastercard",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "R-290491",
+      "requisition_id": "R-290491",
+      "title": "Manager, Software Engineering",
+      "locations": [
+        "Pune, India"
+      ],
+      "posted_at": null,
+      "job_url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Manager--Software-Engineering_R-290491",
+      "description_characters": 6591,
+      "errors": []
+    },
+    {
+      "company": "netflix",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "790317836990",
+      "requisition_id": "JR42140",
+      "title": "Senior Manager, Communications - India",
+      "locations": [
+        "Mumbai,India"
+      ],
+      "posted_at": null,
+      "job_url": "https://explore.jobs.netflix.net/careers/job/790317836990?microsite=netflix.com",
+      "description_characters": 5371,
+      "errors": []
+    },
+    {
+      "company": "ebay",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "R0076787",
+      "requisition_id": "R0076787",
+      "title": "Storage Software Engineer",
+      "locations": [
+        "Bengaluru, India"
+      ],
+      "posted_at": null,
+      "job_url": "https://ebay.wd5.myworkdayjobs.com/apply/job/Bengaluru-India/Storage-Software-Engineer_R0076787",
+      "description_characters": 3600,
+      "errors": []
+    },
+    {
+      "company": "stripe",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "7618977",
+      "requisition_id": "See Opening ID",
+      "title": "Software Engineer, Core Technology",
+      "locations": [
+        "Bangalore"
+      ],
+      "posted_at": "2026-03-03T10:41:25+00:00",
+      "job_url": "https://stripe.com/jobs/search?gh_jid=7618977",
+      "description_characters": 4321,
+      "errors": []
+    },
+    {
+      "company": "airbnb",
+      "status": "complete",
+      "query": "software",
+      "location": "india",
+      "max_jobs": 1,
+      "job_id": "8154477",
+      "requisition_id": "MULTI",
+      "title": "Senior Software Engineer(AI/ML), Trust",
+      "locations": [
+        "Bangalore, India"
+      ],
+      "posted_at": "2026-08-25T09:58:30+00:00",
+      "job_url": "https://careers.airbnb.com/positions/8154477?gh_jid=8154477",
+      "description_characters": 7424,
+      "errors": []
+    }
+  ],
+  "pagination": {
+    "workday": "second pages verified for all five tenants",
+    "servicenow": "offset 2 returned two distinct IDs",
+    "netflix": "start 2 returned final India match",
+    "rippling": "page 1 returned two distinct job IDs",
+    "uber": "shares already-tested Oracle Recruiting offset protocol; live first page and details verified",
+    "atlassian": "complete feed, no server pagination",
+    "stripe_airbnb": "complete boards, meta.total validated",
+    "meta": "full sitemap; only two candidate pages permitted for live smoke"
+  }
+}
